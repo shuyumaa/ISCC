@@ -38,6 +38,24 @@
         ],
         "createdAt": "2026-11-18T01:32:49.768Z",
         "reason": "agent: flagged text is the decorative aria-hidden ghost '26' at 6% alpha; reading text is parchment/ink on stage"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T07:38:23.927Z",
+        "reason": "agent: the two flagged texts are the decorative aria-hidden ghost type ('ISCC' behind the cup, 'KES' on the team poster); reading text passes 4.5:1"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-13T07:38:23.935Z",
+        "reason": "agent: flagged nodes are full-bleed media containers (cover, light rig, HUD frame, arena tiles) and the broadcast HUD's edge-to-edge rows, built per docs/broadcast-research.md"
       }
     ]
   }

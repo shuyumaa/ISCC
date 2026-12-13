@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ISCC 'lineup' logo: heavy wordmark + one tapered throw arc (its loop is a cursive e, the bounce) flying into a crosshair.
-Pure-path SVG + transparent PNGs -> kit/logos/lineup/, preview -> concepts/lineup-logo.png.  python3 tools/lineup_logo.py"""
+Pure-path SVG + transparent PNGs -> kit/logos/lineup/, preview -> kit/logos/lineup/preview.png.  python3 tools/lineup_logo.py"""
 import os, math, shutil, subprocess
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -191,7 +191,7 @@ figure{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0}fi
 <div class="p d"><div>%s</div></div><div class="p l"><div>%s</div></div>
 <div class="p ray"><div style="width:70%%">%s</div></div><div class="p w"><div>%s</div></div>
 </div><div class="row"><div class="ic">%s</div>%s</div></body></html>''' % (R, full_d, full_l, full_d, mono, icon_d, sizes)
-    p = os.path.join(R, 'concepts/lineup-logo.html')
+    p = os.path.join(R, 'kit/logos/lineup/preview.html')
     open(p, 'w').write(html)
     subprocess.check_call(['node', '-e', "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1480,height:900}});await p.goto('file://%s');await p.screenshot({path:'%s',fullPage:true});await b.close()})()" % (p, p.replace('.html', '.png'))])
     print('ok')

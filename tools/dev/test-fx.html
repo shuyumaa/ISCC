@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>ISCC FX test</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="../src/fx.css">
+<link rel="stylesheet" href="../../src/fx.css">
 <style>
  body{margin:0;padding:24px;background:#444;font-family:system-ui,sans-serif;color:#eee}
  h2{font:600 12px/1 system-ui;letter-spacing:.12em;text-transform:uppercase;margin:24px 0 8px;color:#9AA3B2}
@@ -16,7 +16,7 @@
 <h2>beams light</h2><div class="box light" data-fx="beams"><canvas id="b2"></canvas></div>
 <h2>smoke dark</h2><div class="box dark" data-fx="smoke"><div class="txt">ISCC<br>CS2</div><canvas id="s1"></canvas></div>
 <h2>smoke light</h2><div class="box light" data-fx="smoke"><div class="txt">ISCC<br>CS2</div><canvas id="s2"></canvas></div>
-<script src="../src/fx.js"></script>
+<script src="../../src/fx.js"></script>
 <script>
  var q=new URLSearchParams(location.search);
  var b1=ISCCFX.beams(document.getElementById('b1'),{theme:'dark'});

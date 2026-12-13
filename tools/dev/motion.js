@@ -1,5 +1,5 @@
 // Captures frame sequences of the authored motion for review.
-// node tools/motion.js <outDir>
+// node tools/dev/motion.js <outDir>
 const { chromium } = require('playwright');
 const path = require('path');
 (async () => {
@@ -8,7 +8,7 @@ const path = require('path');
   const shoot = async (p, name) => p.screenshot({ path: path.join(out, name + '.png'), timeout: 120000 });
   // cover entrance
   let p = await b.newPage({ viewport: { width: 1280, height: 800 } });
-  await p.goto('file://' + path.resolve(__dirname, '../index.html'), { waitUntil: 'commit' });
+  await p.goto('file://' + path.resolve(__dirname, '../../index.html'), { waitUntil: 'commit' });
   for (let i = 0; i < 6; i++) { await p.waitForTimeout(260); await shoot(p, 'cover-entrance-' + i); }
   // (the stinger wipe cannot be captured under software GL: screenshots stall mid-animation)
   // rig flash
@@ -25,7 +25,7 @@ const path = require('path');
   // reduced motion
   const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   p = await ctx.newPage();
-  await p.goto('file://' + path.resolve(__dirname, '../index.html'));
+  await p.goto('file://' + path.resolve(__dirname, '../../index.html'));
   await p.waitForTimeout(1200); await shoot(p, 'reduced-cover');
   await p.evaluate(() => document.querySelector('.radar [data-go="live"]').click());
   await p.waitForTimeout(1500); await shoot(p, 'reduced-live');

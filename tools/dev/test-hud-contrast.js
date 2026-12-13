@@ -1,8 +1,8 @@
-// node tools/test-hud-contrast.js : computed text contrast of every visible text node of the in-page HUD, both themes, both
+// node tools/dev/test-hud-contrast.js : computed text contrast of every visible text node of the in-page HUD, both themes, both
 // languages, at several moments of the loop. Text must be >= 4.5:1 (>= 3:1 for large display text) against its plate.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', '..');
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, q.url.split('?')[0]); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'x' }); fs.createReadStream(f).pipe(r); });
 const MOMENTS = [1500, 4200, 6000, 8000, 12500, 15900, 16700, 18800];
@@ -12,7 +12,7 @@ const MOMENTS = [1500, 4200, 6000, 8000, 12500, 15900, 16700, 18800];
   let fails = 0;
   for (const theme of ['dark', 'light']) for (const lang of ['en', 'zh']) for (const w of [1440, 390]) {
     const p = await (await b.newContext({ viewport: { width: w, height: w < 640 ? 640 : 820 } })).newPage();
-    await p.goto(`http://127.0.0.1:${srv.address().port}/tools/test-hud.html?theme=${theme}&lang=${lang}`);
+    await p.goto(`http://127.0.0.1:${srv.address().port}/tools/dev/test-hud.html?theme=${theme}&lang=${lang}`);
     await p.waitForFunction(() => window.ISCCHUD); await p.evaluate(() => document.fonts.ready);
     await p.evaluate(() => { ISCCHUD.stop(); document.querySelector('.bc-frame').classList.add('is-in'); });
     const all = [];

@@ -87,7 +87,6 @@ var drop=$('#drop');
 drop.addEventListener('drop',function(e){readLogo(e.dataTransfer.files[0])});
 
 /* copy */
-$('#brief-copy').onclick=function(){copy($('#brief-text').textContent,'Brief copied','简报已复制')};
 $$('.sw').forEach(function(s){s.onclick=function(){copy(s.dataset.hex,s.dataset.hex+' copied',s.dataset.hex+' 已复制')}});
 $('#tok-copy').onclick=function(){copy(':root{\n  --cup-gold:#C9A44C;\n  --gold-light:#E4CF9A;\n  --legacy-blue:#15294E;\n  --arena-black:#0B0D10;\n  --parchment:#EFE9DA;\n  --engraving-silver:#9AA3B2;\n  --side-ct:var(--legacy-blue);\n  --side-t:var(--cup-gold);\n  --ease:cubic-bezier(.16,1,.3,1);\n}','Tokens copied','变量已复制')};
 

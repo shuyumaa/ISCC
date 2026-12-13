@@ -1,8 +1,8 @@
-// node tools/test-hud.js : serves the repo over http, shoots the in-page HUD, checks theme/lang layout stability,
+// node tools/dev/test-hud.js : serves the repo over http, shoots the in-page HUD, checks theme/lang layout stability,
 // first-paint score, the stale-state invariants of the loop, and the reduced-motion static frame.
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = process.env.OUT || __dirname;
 const MIME = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2' };
 const srv = http.createServer((req, res) => {
@@ -35,7 +35,7 @@ async function open(b, base, w, theme, lang, extra = {}) {
 }
 (async () => {
   await new Promise(r => srv.listen(0, r));
-  const base = 'http://127.0.0.1:' + srv.address().port + '/tools/test-hud.html';
+  const base = 'http://127.0.0.1:' + srv.address().port + '/tools/dev/test-hud.html';
   const b = await chromium.launch();
   let fails = 0;
   for (const [w, theme, lang, moments] of shots) {

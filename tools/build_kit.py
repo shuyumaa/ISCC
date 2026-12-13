@@ -317,7 +317,9 @@ code{font:600 22px/1 B;letter-spacing:.16em}
 
 # =============================================================== 2. LOGOS
 CW = [('gold', GOLD), ('parchment', PARCH), ('ink', INK), ('black', BLACK)]
-DIRS = [('A', 'A-faceoff', 'Face-off', 'bar'), ('B', 'B-crest', 'The Crest', 'flare'), ('C', 'C-counterlight', 'Counterlight', 'shear')]
+# The three provisional directions (A Face-off, B The Crest, C Counterlight) were retired in favour of the lineup logo
+# (tools/lineup_logo.py -> kit/logos/lineup). Their files live in archive/logos/. Re-add entries here to rebuild them.
+DIRS = []
 
 
 def L(d, fill, evenodd=False):
@@ -479,7 +481,8 @@ def build_logos():
         if cwn in ('gold', 'parchment'):
             for Lg, w, h in sizes_for(240, 240):
                 queue_png(p, out('logos', 'placeholder', 'png', 'mark-%s-%d.png' % (cwn, Lg)), w, h)
-    build_sheet()
+    if DIRS:
+        build_sheet()
 
 
 def write_tmp(name, s):

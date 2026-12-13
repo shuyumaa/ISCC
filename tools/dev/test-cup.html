@@ -16,7 +16,7 @@ body{margin:0;background:#07090D;font:12px monospace;color:#9AA3B2}
   <div class="cell"><span>steel</span><canvas data-f="steel"></canvas></div>
 </div>
 <div class="light"><div class="cell"><span>polished / light</span><canvas data-f="polished" data-t="light"></canvas></div></div>
-<script src="../src/cup.js"></script>
+<script src="../../src/cup.js"></script>
 <script>
 window.cups=[].map.call(document.querySelectorAll('canvas'),function(c){
   return ISCCCUP.mount(c,{finish:c.dataset.f,theme:c.dataset.t||'dark',spin:true});

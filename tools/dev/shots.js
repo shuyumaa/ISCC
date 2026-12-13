@@ -1,4 +1,4 @@
-// node tools/shots.js <outDir> <width> <theme> <lang> [sections,comma] [reduced]
+// node tools/dev/shots.js <outDir> <width> <theme> <lang> [sections,comma] [reduced]
 const { chromium } = require('playwright');
 const path = require('path');
 (async () => {
@@ -10,7 +10,7 @@ const path = require('path');
   const p = await ctx.newPage();
   p.on('console', m => { if (m.type() === 'error') console.log('CONSOLE', m.text()); });
   p.on('pageerror', e => console.log('PAGEERROR', e.message));
-  await p.goto('file://' + path.resolve(__dirname, '../index.html'));
+  await p.goto('file://' + path.resolve(__dirname, '../../index.html'));
   await p.evaluate(() => document.fonts.ready);
   const ids = only ? only.split(',') : ['cover', 'mark', 'light', 'smoke', 'metal', 'live', 'color', 'type', 'posters', 'foot'];
   const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);

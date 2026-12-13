@@ -287,7 +287,7 @@ Engraved, not inflated.
 
 ### Logo Slot
 
-- One CSS variable, `--logo`, on `body`; every `.logo-slot` placement masks `currentColor` through it, so the mark takes each placement's ink. The default is the four-bar crosshair. Placements: bar, mark stage (36%), four arena-test tiles, 16/32/64 ladder, key, team, veto and CN posters, footer, the HUD scoreboard centre, and every OBS overlay.
+- One CSS variable, `--logo`, on `body`; every `.logo-slot` placement masks `currentColor` through it, so the mark takes each placement's ink. The default is the lineup icon (below). Placements: bar, mark stage (36%), four arena-test tiles, 16/32/64 ladder, key, team, veto and CN posters, footer, the HUD scoreboard centre, and every OBS overlay.
 
 ### Swatch
 
@@ -323,41 +323,47 @@ Engraved, not inflated.
 - **Easing:** `cubic-bezier(.16,1,.3,1)` for everything.
 - **Reduced motion:** all animation and transition off, the stinger removed, arcs and sprays shown complete, shaders render a static frame, the rig caption reads "Static frame".
 
-## Logo Brief
+## Logo
 
-The final mark is designed by the user with an image-generation model. The system ships the slot, not the mark. Three provisional directions (A Face-off, B The Crest, C Counterlight) exist only as kit files in `kit/logos/` and are not part of the system.
+### The mark: lineup
 
-### Slot contract
+One stroke tells the whole story. A fine lead-in loops into a written **e** (the school's hand, and esports), then rises in a single throw that lands in a **CS crosshair**. To a player it is a utility lineup: throw, bounce, land. To everyone else it is a confident flourish.
 
-- **Accepted files:** SVG, PNG, WebP, JPEG, loaded with the Mark plate's button or by drop onto the mark stage.
-- **Keying:** if all four corners are opaque, the corner colour is averaged and every pixel's alpha is set from its distance to that colour, so an image model's flat background drops out. Files that already carry transparency are left as they are.
-- **Trimming:** the visible shape is cropped to its bounds (alpha above 24/255), centred on a square, and stored as a PNG at up to 512px.
-- **Storage and reset:** saved in `localStorage` (`iscc-logo`) and restored on load; Reset returns the crosshair. An empty file is refused with a toast.
-- **Rendering:** the image is a mask. Only its silhouette is used; each placement fills it with its own ink (Cup Gold on the stage, black on the reversal, parchment on CT blue). A mark that depends on internal colour will not survive the slot.
-- **Elsewhere:** OBS overlays take `logo=<url>`; After Effects templates reference the precomp `LOGO (replace me)`.
+- **Wordmark:** ISCC in Archivo Bold, tracked -6/1000. It sits on the baseline; the stroke runs beneath it and rises to the right of the last C, never through a letter.
+- **Stroke:** a tapered brush line (2.2 → 10.7 → 3.6 units on a 190-unit cap height), one smooth Bézier path; the e loop has an open counter.
+- **Crosshair:** four bars around a gap, with a round centre. The stroke's tip stops short of the gap, so the shot reads as landing, not as a cross.
+- **Icon:** drawn separately for a square, not cropped from the full logo: e loop, throw, crosshair, heavier stroke. Holds at 48px; at 24px and below use the crosshair alone.
+- **Colour:** stroke and crosshair in Cup Gold; wordmark in Parchment on dark grounds, Ink on light. One-colour versions in gold, parchment and black. No teal, no gradient, no shadow line.
+- **Clear space:** the crosshair's arm length on every side. **Minimum size:** full logo 120px wide; icon 24px.
+- **Source:** `tools/lineup_logo.py` builds every lockup as pure-path SVG and transparent PNG into `kit/logos/lineup/`.
 
-### Prompt shipped on the Mark plate
+### Don't
 
-> Flat vector emblem for a school esports championship. One solid shape, one colour: gold #C9A44C on black #0B0D10. Idea: a crosshair of four bars whose centre gap holds a trophy cup. Heavy condensed geometry, optical curves, visible stroke contrast. No gradients, no lettering, no 3D, no shadows, no weapons, no game logos. Legible at 16 px. Square canvas, centred, wide margin.
+- Don't redraw the stroke as a dotted arc, add a second swoosh, or put the paper-plane arrow back.
+- Don't run the stroke through the letters or let the tip touch the crosshair.
+- Don't recolour the stroke outside the five hues, or set the wordmark in Big Shoulders (that face is for display copy, not the logo).
 
-### Craft bar for the final mark
+### Slot contract (concept page and overlays)
 
-- **Optical overshoot:** round and pointed forms run past the bar edges so they read the same size as the flats.
-- **Stroke contrast:** visible thick–thin contrast, consistent in direction, matching the condensed gothic.
-- **Ink traps:** cut into tight joins so they stay open at small sizes.
-- **Export:** redraw the image-model output as pure-path SVG: no `<text>`, no `font-family`, no `currentColor`, no embedded raster, one fill.
-- **Tests:** 16, 32 and 96px on all four fields: Arena Black, Porcelain, the Cup Gold reversal and the CT Legacy Blue field. The Mark plate shows the four fields and a 16/32/64 ladder.
+- The concept page masks the mark through `--logo`, so it can still test an alternative: SVG, PNG, WebP or JPEG via "Try another mark" or drop. Opaque backgrounds are keyed out (corner colour → alpha), the shape is trimmed and stored at up to 512px in `localStorage` (`iscc-logo`); Reset returns the lineup icon.
+- Only the silhouette is used; each placement fills it with its own ink.
+- OBS overlays take `logo=<url>`; After Effects templates reference the precomp `LOGO (replace me)`.
+
+### Retired directions
+
+The provisional marks (A Face-off, B The Crest, C Counterlight), the blackletter monogram, the 武 / 永 / 中 calligraphy sketches and the 武 block sketch are kept in `archive/` for reference only. They are not part of the system.
 
 ## Distribution: the Kit
 
 `kit/` lets people make ISCC material without opening the concept page. Everything in it is concept material.
 
-- **logos/:** the three provisional directions and the placeholder crosshair as pure-path SVG and PNG, plus a sheet.
+- **logos/:** the lineup logo (full and icon, five colourways, SVG and PNG, with a preview sheet) and the neutral placeholder crosshair.
 - **fonts/:** the four OFL families as TTF and woff2 with one stylesheet.
 - **tokens/:** colour, type, spacing and motion tokens as CSS, JSON and SCSS; `.ase` and `.gpl` swatches.
 - **plates/:** 4K rendered beam plates in both arenas and three ratios, transparent smoke plates, transparent cup renders in the four finishes.
 - **ornaments/:** spray, utility arcs, tactical map, crop marks, grain tile, 70/20/10 bar.
 - **poster/:** A4 promotion posters, landscape and portrait, in both arenas (self-contained HTML with an editable date, print PDF with and without 3mm bleed, 300dpi PNG), baked from `kit/poster/a4.src.html` by `tools/poster_build.py`; the light behind the cup is rendered by `tools/poster_rays.py`.
+- **banners/:** social and platform banners at 1142×240, 700×210 and 800×800 (plus @2x) in the poster's style: backlit rays, gold glitter 百炼 / 成徽 with a chromatic reflection, grey serif title and info line, vertical side credits. Rebuilt by `tools/banner_build.py`.
 - **overlays/:** eleven transparent 1920×1080 OBS browser-source pages driven by URL parameters and `ISCC.update`, reading the same tokens as the page HUD.
 - **ae/:** ExtendScript builders for 62 After Effects template comps. They have been validated against a mock runtime only, not inside After Effects.
 

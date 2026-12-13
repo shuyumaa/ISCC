@@ -5,7 +5,7 @@ const path = require('path');
   const b = await chromium.launch();
   for (const w of [1440, 390]) {
     const p = await b.newPage({ viewport: { width: w, height: 900 } });
-    await p.goto('file://' + path.resolve(__dirname, '../index.html'));
+    await p.goto('file://' + path.resolve(__dirname, '../../index.html'));
     await p.waitForTimeout(500);
     const r = await p.evaluate(() => {
       const W = innerWidth, o = [];

@@ -6,3 +6,4 @@ tools/test-*.png
 tools/ae_mock/node_modules/
 __pycache__/
 *.pyc
+tools/dev/test-*.png
