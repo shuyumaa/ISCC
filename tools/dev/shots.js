@@ -12,7 +12,7 @@ const path = require('path');
   p.on('pageerror', e => console.log('PAGEERROR', e.message));
   await p.goto('file://' + path.resolve(__dirname, '../../index.html'));
   await p.evaluate(() => document.fonts.ready);
-  const ids = only ? only.split(',') : ['cover', 'mark', 'light', 'smoke', 'metal', 'live', 'color', 'type', 'posters', 'foot'];
+  const ids = only ? only.split(',') : ['cover', 'mark', 'smoke', 'metal', 'live', 'color', 'type', 'posters', 'foot'];
   const ov = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (ov > 0) console.log('H-OVERFLOW', ov);
   for (const id of ids) {

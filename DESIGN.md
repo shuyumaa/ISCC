@@ -1,6 +1,6 @@
 ---
-name: ISCC — International Schools CS2 Championships
-description: One cup, every nation — a school championship shown as a broadcast, in five hues, one dark arena and two tongues, with CT blue and T gold on opposite sides of everything.
+name: ISCC, International Schools CS2 Championships
+description: One cup, every nation. A school championship shown as a broadcast, in five hues, one dark arena and two tongues, with CT blue and T gold on opposite sides of everything.
 colors:
   cup-gold: "#C9A44C"
   gold-light: "#E4CF9A"
@@ -19,7 +19,7 @@ colors:
 typography:
   display:
     fontFamily: "'Big Shoulders Display', sans-serif"
-    fontSize: "clamp(44px, min(6.6vw, 11.4vh), 96px)"
+    fontSize: "clamp(40px, min(6vw, 10.4vh), 88px)"
     fontWeight: 900
     lineHeight: 0.9
     letterSpacing: "0.01em"
@@ -55,6 +55,12 @@ typography:
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.8
+  caption:
+    fontFamily: "'Archivo', sans-serif"
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: 1.35
+    letterSpacing: "0.01em"
   label:
     fontFamily: "'Archivo', sans-serif"
     fontSize: "11px"
@@ -78,17 +84,17 @@ spacing:
 components:
   button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.cup-gold}"
+    textColor: "{colors.parchment}"
     typography: "{typography.label}"
     rounded: "{rounded.plate}"
     padding: "0 16px"
     height: "40px"
   button-ghost-hover:
-    backgroundColor: "{colors.cup-gold}"
-    textColor: "{colors.arena-black}"
+    backgroundColor: "rgba(239,233,218,.06)"
+    textColor: "{colors.parchment}"
   button-ghost-active:
-    backgroundColor: "{colors.gold-light}"
-    textColor: "{colors.arena-black}"
+    backgroundColor: "rgba(239,233,218,.12)"
+    textColor: "{colors.parchment}"
   button-solid:
     backgroundColor: "{colors.cup-gold}"
     textColor: "{colors.arena-black}"
@@ -99,12 +105,6 @@ components:
   button-solid-hover:
     backgroundColor: "{colors.gold-light}"
     textColor: "{colors.arena-black}"
-  button-square:
-    backgroundColor: "transparent"
-    textColor: "{colors.cup-gold}"
-    rounded: "{rounded.plate}"
-    width: "40px"
-    height: "40px"
   nav-bar:
     backgroundColor: "{colors.arena-black}"
     textColor: "{colors.parchment}"
@@ -114,13 +114,7 @@ components:
     backgroundColor: "{colors.beam-stage}"
     textColor: "{colors.parchment}"
     rounded: "{rounded.plate}"
-    width: "264px"
-  glass-ticket:
-    backgroundColor: "{colors.glass-dark}"
-    textColor: "{colors.parchment}"
-    rounded: "{rounded.glass}"
-    padding: "26px 28px 24px"
-    width: "340px"
+    width: "280px"
   swatch:
     backgroundColor: "{colors.arena-black}"
     textColor: "{colors.parchment}"
@@ -144,27 +138,27 @@ components:
     rounded: "{rounded.plate}"
 ---
 
-# Design System: ISCC — International Schools CS2 Championships
+# Design System: ISCC, International Schools CS2 Championships
 
 ## Overview
 
 **Creative North Star: "The Broadcast, Not the Style Guide"**
 
-The championship is shown the way a viewer meets it: on air. Light, smoke, metal and a live observer HUD carry the argument, and the tokens, marks and overlays are what you lift off the frame afterwards. The page is ten plates, each sized to one viewport on desktop, each a single screenshot: cover, mark, light, smoke, metal, live, color, type, posters, footer. Prose is one line per plate. The specimens are the case.
+The championship is shown the way a viewer meets it: on air. Light, smoke, metal and a live observer HUD carry the argument, and the tokens, marks and overlays are what you lift off the frame afterwards. The page is nine plates, each sized to one viewport on desktop, each a single screenshot: cover, mark, smoke, metal, live, color, type, posters, footer. Each heading names its plate; prose is one line per plate. The specimens are the case.
 
-Counter-Strike supplies the grammar and the school championship supplies the dignity. The two brand hues are the two sides: **CT is Legacy Blue, T is Cup Gold**, everywhere two things oppose (beams, scoreboard halves, player rails, stinger bands, poster rails, veto cells). Smoke is the glass material. A grenade lineup diagram and an authored spray pattern are the ornament. An authored fictional tactical map is the section navigator. The crosshair, four bars and a gap, is the construction of the mark: whatever the final logo is, it lives in the gap.
+Counter-Strike supplies the grammar and the school championship supplies the dignity. The two brand hues are the two sides: **CT is Legacy Blue, T is Cup Gold**, everywhere two things oppose (beams, scoreboard halves, player rails, stinger bands, poster rails, veto cells). Smoke is the glass material. The authored spray pattern drives the tracers; nothing else is ornament. An authored fictional tactical map is the section navigator. The crosshair, four bars and a gap, is where the lineup mark lands.
 
 The system is dark only: one arena, Arena Black, lit by its own beams. There is no light theme; the cream "porcelain" arena was retired as a generic look. Two tongues (EN, 中文) are persisted and applied before first paint. Everything is invented concept material and says so.
 
 **Key Characteristics:**
 
 - Five hues at 70/20/10 (arena / depth / metal); CT blue and T gold as the two sides of every opposition.
-- Rendered materials, not CSS diagrams: WebGL god-ray beams, WebGL light-marched smoke, a raymarched cup in four finishes, reeded and moss glass through SVG displacement, zero-mean film grain under everything.
-- Square plates; glass alone is rounded (14px).
+- Rendered materials, not CSS diagrams: WebGL god-ray beams, WebGL light-marched smoke, a raymarched cup in four finishes, zero-mean film grain inside the shaders.
+- Square plates; glass alone may be rounded (14px), and the page uses none.
 - No drop shadows: depth is light, tone and material.
 - Headings left-set, never under a kicker; one centred line, the cover slogan, split by the cup.
 - One easing, `cubic-bezier(.16,1,.3,1)`; reduced motion yields static final frames, never blank ones.
-- A logo slot instead of a logo: one CSS variable feeds every placement until the user's own mark arrives.
+- The lineup lockup is the kit's own SVG, inlined at build; small placements fill the icon through one CSS mask.
 
 ## Colors
 
@@ -172,23 +166,23 @@ Five brand hues taken from the cup and the arena at night, one lit tint of the C
 
 ### Primary
 
-- **Cup Gold** (`cup-gold`): the metal and the T side. Logo slot fill, rules, solid buttons, hover fills, arc lines, spray dots, T rails, bomb bar, the season reversal (gold veto poster, gold arena test). Held to about 10% of a composition.
-- **Gold Light** (`gold-light`): the metal catching light. Solid-button hover and active state, tracer glow, the arc's flying head. Never a field, except its own swatch.
+- **Cup Gold** (`cup-gold`): the metal and the T side. The logo stroke, active states, T rails, bomb bar, tracer heads, the season reversal (gold veto poster, gold arena test). Held to about 10% of a composition.
+- **Gold Light** (`gold-light`): the metal catching light. Tracer glow and the KES poster's school line. Never a field, except its own swatch.
 
 ### Secondary
 
-- **Legacy Blue** (`legacy-blue`): the arena at depth and the CT side. The 20% plate, the team poster, the blue-steel finish, the CT field in the arena test, the lead stinger band.
-- **CT Lit** (`ct-lit`): Legacy Blue as light. Beam shafts from the left, CT side markers and player rails in the dark arena, the trailing stinger band. A tint of the second hue, not a sixth.
+- **Legacy Blue** (`legacy-blue`): the arena at depth and the CT side. The 20% plate, the team poster, the blue-steel finish, the CT blue tile in the arena test, the HUD stinger's lead band.
+- **CT Lit** (`ct-lit`): Legacy Blue as light. Beam shafts from the left, CT side markers and player rails in the dark arena, the CT key on the cover foot. A tint of the second hue, not a sixth.
 
 ### Neutral
 
 - **Arena Black** (`arena-black`): dark-arena ground and plate, the 70% field. Slightly cool, never pure black.
-- **Beam Stage** (`beam-stage`): the deeper black behind every rendered plate (cover, rig, smoke, mark stage, radar, key poster).
+- **Beam Stage** (`beam-stage`): the deeper black behind every rendered plate (cover, smoke, mark stage, radar, key poster).
 - **Parchment** (`parchment`): dark-arena ink; warm off-white, never pure white.
 - **Engraving Silver** (`engraving-silver`): dark-arena secondary ink: labels, captions, hex values, dead-player names.
 - **Ink / Paper** (`ink`, `paper`): the logo and type on white paper (documents, print). Not a page theme.
-- **Hairlines and edges** (`hairline-gold`, `plate-edge` and their light pairs): 1px boundaries. Gold hairline on buttons and the radar; silver edge on plates, bar and rules.
-- **Glass** (`glass-dark` with its edge): the smoke-glass field over rendered light.
+- **Hairlines and edges** (`hairline-gold`, `plate-edge` and their light pairs): 1px boundaries. Silver edge on plates, bar, buttons, radar and rules; the gold hairline stays inside the HUD.
+- **Glass** (`glass-dark` with its edge): reserved for an overlay over live video. Nothing on the page or in the HUD uses it.
 
 ### Named Rules
 
@@ -198,7 +192,7 @@ Five brand hues taken from the cup and the arena at night, one lit tint of the C
 
 **The No Red, No Green Rule.** The HUD never uses red or green. Loss is shown by emptiness: a dead player's bar empties and turns hollow, the name drops to secondary ink and stays legible, never dimmed by opacity.
 
-**The One Arena Rule.** ISCC is dark. No light theme, no cream ground. Artwork keeps fixed inks: the field tests (Arena, Paper, Reversal, CT field), the swatches, the posters, the 70/20/10 plate.
+**The One Arena Rule.** ISCC is dark. No light theme, no cream ground. Artwork keeps fixed inks: the field tests (Arena, Paper, Gold, CT blue), the swatches, the posters, the 70/20/10 plate.
 
 ## Typography
 
@@ -212,16 +206,16 @@ Five brand hues taken from the cup and the arena at night, one lit tint of the C
 ### Hierarchy
 
 - **Slogan** (Noto Serif SC 900, clamp(64px, 13.2vw, 236px), 1): 百炼成徽 on the cover only, split in two by the cup.
-- **Display** (900, clamp(44px, min(6.6vw, 11.4vh), 96px), 0.9, uppercase, 0.01em): one plate heading each, two short lines, `text-wrap: balance`.
-- **CN Display** (Noto Serif SC 900, 0.8em of the display, 1.125, 0.06em): the 中文 state of every heading.
-- **Specimen type** (900, viewport-sized up to 400–760px): GRAND FINAL, 万国同场, the ISCC fragment, the cropped 26, GG. Type as a graphic object, `aria-hidden`.
-- **Headline** (800, clamp(28px, 3.2vw, 46px), uppercase, 0.04em): finish names, swatch names, ticket map name.
+- **Display** (900, clamp(40px, min(6vw, 10.4vh), 88px), 0.92, uppercase, 0.01em): one plate heading each. It names the plate (Lineup mark, Color ratio, Typefaces) with no terminal full stop, `text-wrap: balance`.
+- **CN Display** (Noto Serif SC 900, 0.8em of the display, 1.15, 0.02em): the 中文 state of every heading, no terminal 。.
+- **Specimen type** (900, viewport-sized up to 400px): MATCH POINT and 红隼对灯笼 on the type plate, 26 on the key poster. Type shown as a specimen, never as a ghost behind content.
+- **Headline** (800, clamp(28px, 3.2vw, 46px), uppercase, 0.04em): finish names, swatch names.
 - **Lead / Body** (Archivo 400, 17px/1.6 and 15px/1.6; Noto Sans SC 400 at 16–18px/1.8): one line per plate, max 46ch for leads.
-- **Label** (Archivo 600, 11px, 0.24em, uppercase, tabular numerals): buttons, captions, readouts, radar labels, poster lines. Chinese labels keep tracking at 0.14–0.3em in Noto Sans SC.
+- **Caption** (Archivo 500, 13px/1.35, 0.01em, sentence case, tabular numerals): captions, tags, radar labels, the bar's context line. Buttons use Archivo 600 13px. Chinese captions are not letter-spaced.
 
 ### Named Rules
 
-**The Tracked Caps Rule.** Micro-text is Archivo 600 at an 11px floor, uppercase, tracked 0.16–0.26em, in secondary ink or gold. The HUD scales its micro label but clamps it with `max(11px, …)`.
+**The Plain Caption Rule.** Page captions are sentence-case Archivo at 13px in secondary ink. Tracked caps (Archivo 600, 0.16–0.26em, an 11px floor) belong to broadcast and print artefacts only: the HUD, the overlays and the posters. Chinese is never tracked past 0.04em.
 
 **The Fixed Digits Rule.** Digits that change sit in fixed-width boxes: tabular Archivo for readouts and hex, fixed `.56em` digit cells for Big Shoulders scores and clocks (the face has no tabular figures). Nothing moves when a number ticks.
 
@@ -229,32 +223,29 @@ Five brand hues taken from the cup and the arena at night, one lit tint of the C
 
 ## Layout
 
-Ten full-bleed plates in one scroll, each sized to one viewport at 901px and wider (`100svh` minus the 60px bar; plates open 92px from their top). The page gutter is `clamp(16px, 4vw, 56px)`. Compositions are asymmetric two-column splits (mark 1.12/0.88, smoke 4/8, metal 7/5) and full-bleed stages (cover, rig, ratio plate, type specimens); none is a centred heading over an equal grid. The color plate is the ratio itself: a 70 / 20 / 10 column split of Arena Black, Legacy Blue and Cup Gold. The posters plate is a four-up wall with staggered drops (0, 8%, 20%, 32%). The live plate fits a 16:9 HUD frame to the viewport height with the heading and kit list beneath it.
+Nine full-bleed plates in one scroll, each sized to one viewport at 901px and wider (`100svh` minus the 60px bar; plates open 92px from their top). The page gutter is `clamp(16px, 4vw, 56px)`. Compositions are asymmetric two-column splits (mark 1.12/0.88, smoke 4/8, metal 7/5) and full-bleed stages (cover, ratio plate, type specimens); none is a centred heading over an equal grid. The color plate is the ratio itself: a 70 / 20 / 10 column split of Arena Black, Legacy Blue and Cup Gold, with the three neutrals in their own strip beneath so the ratio stays pure. The posters plate is a four-up wall on one bottom hang line, where size carries the order (key art largest); between 901 and 1199px it hangs two by two. The live plate fits a 16:9 HUD frame to the viewport height with the heading and one line beneath it.
 
-Below 900px, splits stack, the poster wall becomes a horizontal snap strip at 78vw per poster, the lineup diagram and moss pane drop out, and the HUD switches tier. The HUD frame is authored at 1920 with a 48px margin on an 8px grid and scales by one design pixel (`--p`) through three tiers: L 1920, M 1280, S 480 (4:5 portrait).
-
-Spray rules separate the mark from the light, and the type from the posters: 30 authored dots that fire on scroll.
+Below 900px, splits stack, the poster wall becomes a horizontal snap strip at 78vw per poster, and the HUD switches tier. The HUD frame is authored at 1920 with a 48px margin on an 8px grid and scales by one design pixel (`--p`) through three tiers: L 1920, M 1280, S 480 (4:5 portrait).
 
 ## Elevation & Depth
 
-No drop shadows anywhere. Depth is rendered light, tonal stages and materials, and the only `box-shadow` values in the build are 1px inset hairlines and the glass's inset top/bottom edge light.
+No drop shadows anywhere. Depth is rendered light, tonal stages and materials, and the only `box-shadow` values in the build are 1px inset hairlines.
 
-- **Beams** (WebGL): blue shafts from the left, gold from the right, converging on the cup low-centre; drifting haze and dust. The pointer steers the rig and the readout reports ±13°; a click flashes the rig with a 700ms cooldown. Light adds onto Beam Stage.
-- **Smoke** (WebGL): drifting fbm volume, light-marched toward a key light, punched open by tracer fire. Tracers follow the authored spray pattern from a 30-round magazine at 96ms per round, reloading after 1.4s; each hit opens a hole with a ring that heals.
+- **Beams** (WebGL): blue shafts from the left, gold from the right, converging on the cup low-centre; drifting haze and dust. They light the cover and the key poster only. Light adds onto Beam Stage.
+- **Smoke** (WebGL): drifting fbm volume, light-marched toward a key light, punched open by tracer fire. Tracers follow the authored spray pattern from a 30-round magazine at 96ms per round, reloading after 1.4s; each hit opens a hole with a ring that heals. On touch, firing waits 140ms and a swipe cancels it, so the plate still scrolls.
 - **Cup** (WebGL): raymarched lathe form on a transparent canvas in four finishes: polished and brushed Cup Gold, black chrome, blue steel. The pointer turns it on the metal plate.
-- **Glass**: smoke-glass field (`glass-*`) with `backdrop-filter` through SVG displacement: reeded (`#reed`, vertical flutes plus a 7px rib overlay) and moss (`#moss`). A noise layer and an inset edge highlight; it lifts 6px on hover.
-- **Grain**: zero-mean film grain in every shader, plus a fixed fractal-noise overlay beneath all content.
+- **Grain**: zero-mean film grain in every shader. No page-wide noise overlay.
 - **Fallback**: without WebGL, beam and smoke hosts paint conic and radial gradients in the same hues on the stage token.
 
 ### Named Rules
 
-**The Flat Plate Rule.** A surface declares its boundary once: a 1px hairline, a tonal stage, or its own material light. Lift is motion (6px), never a shadow.
+**The Flat Plate Rule.** A surface declares its boundary once: a 1px hairline, a tonal stage, or its own material light. Nothing lifts on hover, and nothing casts a shadow.
 
-**The Light Behind Ink Rule.** Light sits behind reading text. Smoke may sit over artwork (the 金杯为证 specimen, the map, display type under the smoke plate), never over reading text; readouts that sit on rendered plates (round counter, cover foot, gap dimension) carry a solid stage ground.
+**The Light Behind Ink Rule.** Light sits behind reading text. Smoke may sit over artwork (the 金杯为证 specimen, the map, display type under the smoke plate), never over reading text; readouts that sit on rendered plates (round counter, cover foot) carry a solid stage ground.
 
 ## Shapes
 
-Square corners (0px) on plates, stages, buttons, bar, radar, toast, swatches, HUD panels and posters. **Glass alone is rounded at 14px**, because frost is a material, not a plate. Circles appear only as authored geometry: construction rings, landing rings, ripple ellipses, T markers on the map. Hairlines are 1px. Side markers are 22×5px bars; spray dots are 5px squares; radar pins are 8px squares that rotate 45° when current. The crosshair (four bars, a 236-unit gap on a 600-unit field) is the master geometry for the mark plate and the slot's default glyph.
+Square corners (0px) on plates, stages, buttons, bar, radar, toast, swatches, HUD panels and posters. **Glass alone may be rounded at 14px**, because frost is a material, not a plate; the page uses none. Circles appear only as authored geometry: tracer rings, smoke landing rings, T markers on the map. Hairlines are 1px. Side markers are 22×4px bars; radar pins are 8px squares that rotate 45° when current. The crosshair is the mark's own geometry and stands alone below 48px.
 
 ## Components
 
@@ -262,33 +253,30 @@ Square corners (0px) on plates, stages, buttons, bar, radar, toast, swatches, HU
 
 Engraved, not inflated.
 
-- **Shape:** square (0px), 40px tall, 1px gold hairline border.
-- **Ghost (default):** transparent, Cup Gold label in tracked caps, 15px stroke icon left with a 10px gap.
-- **Hover / Active:** fills with Cup Gold and Arena Black label; active shifts to Gold Light. 0.3s on the system ease.
-- **Solid:** Cup Gold field, Arena Black label; hover Gold Light. Used once per plate at most (Load your logo).
+- **Shape:** square (0px), 40px tall, 1px silver edge at 36%.
+- **Ghost (default):** transparent, Parchment label in Archivo 600 13px sentence case, 15px stroke icon left with a 10px gap.
+- **Hover / Active:** the edge goes Parchment over a 6% (active 12%) Parchment fill. 0.3s on the system ease. Gold is kept for the T side and the logo, not for chrome.
+- **Solid:** Cup Gold field, Arena Black label. Reserved for one primary action; the page currently has none.
 - **Focus:** 2px Cup Gold outline at 3px offset, everywhere.
 - **Icons:** stroke SVG at 1.8 width, square caps. Never glyphs.
 
 ### Navigation
 
-- **Bar:** fixed, 60px, ground at 72% with a 14px blur, 1px edge rule below. Left: logo slot at 22px, ISCC in display 26px, a tracked context label behind a 1px divider. Right: Map and language buttons. Below 560px the map button collapses to a square and the context label hides.
-- **Radar:** the Map button opens an authored tactical map (264px square, Beam Stage field, gold hairline border) with a pin per plate, labelled in both tongues. It wipes open by clip-path, closes on outside click or Escape, and the current plate's pin turns gold and rotates. A jump plays the page stinger.
+- **Bar:** fixed, 60px, ground at 80% with a 14px blur, 1px edge rule below. Left: the full lineup lockup at 120px (its minimum) and a caption-style context line behind a 1px divider. Right: Sections and language buttons. Below 560px the Sections button collapses to its icon and the context line hides.
+- **Radar:** the Sections button opens an authored tactical map (280px square, Beam Stage field, silver edge) with a pin per plate, labelled in both tongues and laid in page order: up the mid corridor, down the right lane, up the left. It wipes open by clip-path, closes on outside click or Escape, and the current plate's pin turns gold and rotates. A jump scrolls smoothly (instantly under reduced motion).
 
-### Logo Slot
+### Logo on the page
 
-- One CSS variable, `--logo`, on `body`; every `.logo-slot` placement masks `currentColor` through it, so the mark takes each placement's ink. The default is the lineup icon (below). Placements: bar, mark stage (36%), four field-test tiles, 16/32/64 ladder, key, team, veto and CN posters, footer, the HUD scoreboard centre, and every OBS overlay.
+- **Lockup:** `tools/build.py` inlines `kit/logos/lineup/` full and icon SVGs as symbols (`#lk-full`, `#lk-icon`, and `#lk-x` for the crosshair alone), filled through `--lk-w` (wordmark) and `--lk-a` (stroke and crosshair). It appears in the bar, on the mark stage, at 120px in the size ladder, and as the footer sign-off.
+- **Icon:** one CSS variable, `--logo`, on `body`; every `.logo-slot` masks `currentColor` through it, so the icon takes each placement's ink: four field-test tiles, the 48 and 96 ladder rungs, the four posters, the HUD scoreboard centre.
 
 ### Swatch
 
-- A flat block of the hue itself with the name in headline type, the Chinese name, a tabular hex and a ratio tag; click copies the hex and toasts. Hover grows the bottom padding (or the flex share in the neutral row) instead of lifting.
+- A flat block of the hue itself with the name in headline type, the Chinese name, a tabular hex and a ratio tag; click copies the hex and toasts. Hover grows the bottom padding instead of lifting.
 
 ### Finish List
 
-- Four ruled rows (Polished, Brushed, Black chrome, Blue steel) in headline type with a tracked caption; the pressed row turns gold and indents 18px. Drives the cup's finish.
-
-### Glass Ticket
-
-- 14px reeded glass over the smoke plate: GRAND FINAL label, MR12 in 92px display, ATRIUM 中庭, and the ticket number behind a glass-edge rule.
+- Four ruled rows (Polished, Brushed, Black chrome, Blue steel) in headline type with a caption naming hue and surface; the pressed row turns gold and indents 18px. Drives the cup's finish.
 
 ### Observer HUD (signature)
 
@@ -298,19 +286,17 @@ Engraved, not inflated.
 
 ### Poster
 
-- 3:4 plates sized in container units: key art (rendered beams, logo slot, vertical 百炼成徽, GRAND FINAL 26), team (Legacy Blue, ghosted KES tag, spray texture, roster), veto (the gold reversal; bans struck, picks plain, decider ruled), CN (Arena Black, lineup arc, vertical couplet). Fixed inks.
+- 3:4 plates sized in container units: key art (rendered beams, icon, vertical 百炼成徽, December 2026 and a gold 26), team (Legacy Blue, the KES tag cropped large, school and city in both tongues, roster), veto (the gold reversal for the BO3 grand final in the HUD's order; bans struck, picks plain, decider ruled), CN (Arena Black, vertical couplet, ONE CUP. EVERY NATION. and the icon). Fixed inks.
 
 ### Toast
 
-- Ink-on-ground inversion, tracked caps, fixed bottom centre; rises 16px and holds 1.8s. The single confirmation surface.
+- Ink-on-ground inversion, Archivo 600 13px, fixed bottom centre; rises 16px and holds 1.8s. The single confirmation surface.
 
 ### Motion
 
-- **Cover entrance:** per-glyph clip rise on 百炼成徽 (1.1s, staggered 0.25–0.67s), a 1.6s slide on the cropped 26, a 0.9s wipe on "Earn your crest." at 1s.
-- **Page stinger:** four diagonal bands at −18° (Legacy Blue, Cup Gold, a parchment sliver, a CT Lit sliver) cross the screen in 0.95–1.1s on navigator jumps; the scroll happens under the bands at 260ms.
-- **Scroll-drawn:** the lineup arc draws with tick marks and a flying head, the bounce and landing ring appear on arrival; spray rules fire dot by dot; the type specimens slide against each other by 9%.
+- **One authored entrance, the cover:** per-glyph clip rise on 百炼成徽 (1.1s, staggered 0.25–0.67s) and a 0.9s wipe on "Earn your crest." at 1s. Other plates do not animate on scroll; the shaders, the spray and the HUD loop are the motion.
 - **Easing:** `cubic-bezier(.16,1,.3,1)` for everything.
-- **Reduced motion:** all animation and transition off, the stinger removed, arcs and sprays shown complete, shaders render a static frame, the rig caption reads "Static frame".
+- **Reduced motion:** all animation and transition off, shaders render a static frame, the HUD paints one static mid-round frame.
 
 ## Logo
 
@@ -334,7 +320,7 @@ One stroke tells the whole story. A fine lead-in loops into a written **e** (the
 
 ### Slot contract (concept page and overlays)
 
-- The concept page masks the mark through `--logo`, so it can still test an alternative: SVG, PNG, WebP or JPEG via "Try another mark" or drop. Opaque backgrounds are keyed out (corner colour → alpha), the shape is trimmed and stored at up to 512px in `localStorage` (`iscc-logo`); Reset returns the lineup icon.
+- The lineup is final, so the concept page no longer offers a logo upload. To test another mark, replace the SVGs in `kit/logos/lineup/` (or `--logo` for the icon) and rebuild.
 - Only the silhouette is used; each placement fills it with its own ink.
 - OBS overlays take `logo=<url>`; After Effects templates reference the precomp `LOGO (replace me)`.
 
@@ -346,7 +332,7 @@ The provisional marks (A Face-off, B The Crest, C Counterlight), the blackletter
 
 `kit/` lets people make ISCC material without opening the concept page. Everything in it is concept material.
 
-- **logos/:** the lineup logo (full and icon, five colourways, SVG and PNG, with a preview sheet) and the neutral placeholder crosshair.
+- **logos/:** the lineup logo (full and icon, five colourways, SVG and PNG, with a preview sheet) and the crosshair alone.
 - **fonts/:** the four OFL families as TTF and woff2 with one stylesheet.
 - **tokens/:** colour, type, spacing and motion tokens as CSS, JSON and SCSS; `.ase` and `.gpl` swatches.
 - **plates/:** 4K rendered beam plates in three ratios, transparent smoke plates, transparent cup renders in the four finishes.
@@ -374,9 +360,9 @@ Broadcast rules adopted for the HUD and overlays are in `docs/broadcast-research
 - **Do** put CT blue on the left or first and T gold on the right or second, and back colour with position, monogram and tag.
 - **Do** show loss by emptiness: hollow bars, secondary ink, legible names.
 - **Do** keep light behind reading ink; smoke may cover artwork, never reading text.
-- **Do** set labels at an 11px floor in tracked Archivo caps with tabular figures.
+- **Do** set page captions in sentence-case Archivo at 13px; keep tracked caps for the HUD, overlays and posters.
 - **Do** run every motion on `cubic-bezier(.16,1,.3,1)` and give reduced motion a complete static frame.
-- **Do** route every logo placement through the slot (`--logo`, `.logo-slot`, `logo=`, the AE precomp).
+- **Do** use the kit's lineup artwork for every logo placement (the inlined symbols, `--logo`, `logo=`, the AE precomp).
 - **Do** label everything concept and invent every team, school, player, map and result.
 
 ### Don't:
@@ -385,5 +371,7 @@ Broadcast rules adopted for the HUD and overlays are in `docs/broadcast-research
 - **Don't** round anything except glass (14px).
 - **Don't** place a kicker or eyebrow above a heading, or write "N things, one thing" headlines in either language.
 - **Don't** centre plate headings over equal grids; headings are left-set.
+- **Don't** write plate headings as slogans or end them with a full stop; a heading names its plate.
+- **Don't** put ghost words or numerals behind content, scroll-fired ornaments, decorative glass cards or a page-wide noise layer on the page.
 - **Don't** use Valve or other third-party IP: no game logos, weapons, skins, agents or map art.
 - **Don't** set the mark or logotype in a font, or ship it with text, `font-family` or `currentColor`.

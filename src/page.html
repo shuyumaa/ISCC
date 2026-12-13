@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B0D10">
-<meta name="description" content="ISCC — International Schools CS2 Championships. Visual concept: light, smoke, metal and a live broadcast kit.">
-<title>ISCC — Visual Concept</title>
+<meta name="description" content="ISCC, International Schools CS2 Championships. Visual concept: the lineup mark, light, smoke, metal and a live broadcast kit.">
+<title>ISCC Visual Concept</title>
 <!--@fonts-->
 <!--@css-->
 </head>
@@ -14,16 +14,7 @@
 
 <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
   <defs>
-    <filter id="reed" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.055 0.0009" numOctaves="2" seed="7" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/>
-      <feGaussianBlur stdDeviation="1.6 0.2"/>
-    </filter>
-    <filter id="moss" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="3" seed="11" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="64" xChannelSelector="R" yChannelSelector="B"/>
-      <feGaussianBlur stdDeviation="3"/>
-    </filter>
+    <!--@lockup-->
     <symbol id="map" viewBox="0 0 400 400">
       <g class="map-grid" fill="none" stroke-width="1"><path d="M0 66.5H400M0 133.5H400M0 200.5H400M0 266.5H400M0 333.5H400M66.5 0V400M133.5 0V400M200.5 0V400M266.5 0V400M333.5 0V400"/></g>
       <g class="map-floor" fill="none" stroke-linejoin="miter" stroke-linecap="butt">
@@ -39,195 +30,148 @@
       <g class="map-site" fill="none" stroke-width="2"><path d="M300 66h60v54h-60zM44 78h64v60H44z"/></g>
       <g class="map-crate"><path d="M316 84h14v14h-14zM62 104h16v12H62zM190 150h20v12h-20zM330 220h14v22h-14zM66 250h12v20H66z"/></g>
     </symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/></symbol>
     <symbol id="i-map" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM12 4v7M4 15h8M16 11v9"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></symbol>
-    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
   </defs>
 </svg>
 
 <header class="bar">
-  <a class="bar-id" href="#cover" data-go="cover" aria-label="ISCC, top">
-    <i class="logo-slot" aria-hidden="true"></i><b>ISCC</b>
-    <span>{{Visual concept 26||视觉概念 二六}}</span>
+  <a class="bar-id" href="#cover" data-go="cover" aria-label="ISCC, back to top">
+    <svg class="lk lk-bar" aria-hidden="true"><use href="#lk-full"/></svg>
+    <span>{{Visual concept, 2026 season||视觉概念，2026 赛季}}</span>
   </a>
   <div class="bar-act">
-    <button class="btn" id="t-map" type="button" aria-expanded="false" aria-controls="radar"><svg class="ic"><use href="#i-map"/></svg><span>{{Map||地图}}</span></button>
-    <button class="btn" id="t-lang" type="button" aria-label="Switch language"><span class="le">中文</span><span class="lz">EN</span></button>
+    <button class="btn" id="t-map" type="button" aria-label="Sections" aria-expanded="false" aria-controls="radar"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>{{Sections||目录}}</span></button>
+    <button class="btn" id="t-lang" type="button"><span class="le" lang="zh-Hans">中文</span><span class="lz" lang="en">EN</span></button>
   </div>
 </header>
 
 <nav class="radar" id="radar" aria-label="Sections">
   <svg viewBox="0 0 400 400" aria-hidden="true"><use href="#map"/></svg>
-  <button data-go="cover" style="--x:50%;--y:88%"><span>{{Cover||封面}}</span></button>
-  <button data-go="mark" style="--x:50%;--y:66%"><span>{{Mark||徽}}</span></button>
-  <button data-go="light" style="--x:84%;--y:64%"><span>{{Light||光}}</span></button>
-  <button data-go="smoke" style="--x:50%;--y:46%"><span>{{Smoke||雾}}</span></button>
-  <button data-go="metal" style="--x:18%;--y:64%"><span>{{Metal||金}}</span></button>
-  <button data-go="live" style="--x:82%;--y:23%"><span>{{Live||直播}}</span></button>
-  <button data-go="color" style="--x:19%;--y:27%"><span>{{Color||色}}</span></button>
-  <button data-go="type" style="--x:50%;--y:16%"><span>{{Type||字}}</span></button>
-  <button data-go="posters" style="--x:50%;--y:31%"><span>{{Posters||海报}}</span></button>
+  <button data-go="cover" style="--x:50%;--y:86%"><span>{{Cover||封面}}</span></button>
+  <button data-go="mark" style="--x:50%;--y:64%"><span>{{Mark||标志}}</span></button>
+  <button data-go="smoke" style="--x:50%;--y:43%"><span>{{Smoke||烟雾}}</span></button>
+  <button data-go="metal" style="--x:50%;--y:22%"><span>{{Metal||金属}}</span></button>
+  <button data-go="live" style="--x:84%;--y:34%"><span>{{Live||直播}}</span></button>
+  <button data-go="color" style="--x:84%;--y:64%"><span>{{Color||配色}}</span></button>
+  <button data-go="type" style="--x:18%;--y:64%"><span>{{Type||字体}}</span></button>
+  <button data-go="posters" style="--x:18%;--y:34%"><span>{{Posters||海报}}</span></button>
 </nav>
 
 <main>
 
-<!-- ───────────── COVER ───────────── -->
-<section id="cover" class="cover">
+<!-- COVER -->
+<section id="cover" tabindex="-1" class="cover">
   <div class="fx" data-fx="beams"><canvas id="fx-cover"></canvas></div>
-  <div class="cover-26" aria-hidden="true">26</div>
   <p class="cover-name">{{International Schools<br>CS2 Championships||国际学校<br>CS2锦标赛}}</p>
-  <h1 class="cover-slogan" lang="zh-Hans" aria-label="百炼成徽 — Earn your crest."><span>百</span><span>炼</span><i></i><span>成</span><span>徽</span></h1>
+  <h1 class="cover-slogan"><span aria-hidden="true">百</span><span aria-hidden="true">炼</span><i></i><span aria-hidden="true">成</span><span aria-hidden="true">徽</span><small class="vh" lang="zh-Hans">百炼成徽</small><small class="vh" lang="en">, Earn your crest</small></h1>
   <div class="cover-cup fx" data-fx="cup"><canvas id="cup-cover"></canvas></div>
   <p class="cover-en">Earn your crest.</p>
   <div class="cover-foot">
-    <span class="cn-lock" lang="zh-Hans">金杯为证，万国同场</span>
-    <span>One cup. Every nation.</span>
-    <span class="cover-r">{{Round 01 scroll||第一局 下行}}</span>
+    <span class="cover-date">{{December 2026||2026年12月}}</span>
+    <span class="sides"><span class="s-ct">{{CT, Legacy Blue||CT，藏蓝}}</span><span class="s-t">{{T, Cup Gold||T，鎏金}}</span></span>
   </div>
 </section>
 
-<!-- ───────────── MARK ───────────── -->
-<section id="mark" class="sec mark">
-  <div class="mark-stage" id="drop">
-    <svg class="mark-con" viewBox="0 0 600 600" aria-hidden="true">
-      <g class="con-line"><path d="M300 0V600M0 300H600"/><circle cx="300" cy="300" r="118"/><circle cx="300" cy="300" r="250"/><path d="M182 182h236v236H182z"/></g>
-      <g class="con-bar"><path d="M278 50h44v132h-44zM278 418h44v132h-44zM50 278h132v44H50zM418 278h132v44H418z"/></g>
-      <g class="con-dim"><path d="M182 440v26M418 440v26M182 453H418"/></g>
-    </svg>
-    <i class="logo-slot big" aria-hidden="true"></i>
-    <label class="btn solid mark-load"><svg class="ic"><use href="#i-up"/></svg>{{Try another mark||试用其他标志}}<input type="file" id="logo-file" accept="image/svg+xml,image/png,image/webp,image/jpeg" hidden></label>
-    <button class="btn mark-reset" id="logo-reset" type="button" hidden>{{Reset||复位}}</button>
+<!-- MARK -->
+<section id="mark" tabindex="-1" class="sec mark">
+  <div class="mark-stage">
+    <svg class="lk lk-stage" role="img" aria-label="ISCC lineup logo"><use href="#lk-full"/></svg>
   </div>
   <div class="mark-side">
-    <h2>{{Thrown.<br>Landed.||一掷，<br>即中。}}</h2>
-    <p class="lead">{{One stroke: a written e for the school, a throw for the game, a crosshair where it lands.||一笔：手写的 e 是学校，抛物线是比赛，落点是准星。}}</p>
+    <h2>{{Lineup mark||落点标志}}</h2>
+    <p class="lead">{{ISCC in Archivo Bold. One brush stroke loops into a written e, then throws up and lands in a crosshair.||ISCC 用 Archivo 粗体。一笔先绕成手写的 e，再向上抛出，落进准星。}}</p>
     <div class="arena-test">
-      <div class="at at-k"><i class="logo-slot"></i><span class="tag">{{Arena||玄黑}}</span></div>
+      <div class="at at-k"><i class="logo-slot"></i><span class="tag">{{Arena||场馆}}</span></div>
       <div class="at at-p"><i class="logo-slot"></i><span class="tag">{{Paper||白纸}}</span></div>
-      <div class="at at-g"><i class="logo-slot"></i><span class="tag">{{Reversal||鎏金}}</span></div>
-      <div class="at at-b"><i class="logo-slot"></i><span class="tag">{{CT field||藏蓝}}</span></div>
+      <div class="at at-g"><i class="logo-slot"></i><span class="tag">{{Gold||金底}}</span></div>
+      <div class="at at-b"><i class="logo-slot"></i><span class="tag">{{CT blue||蓝底}}</span></div>
     </div>
     <div class="ladder">
-      <figure><i class="logo-slot" style="--s:16px"></i><figcaption>16</figcaption></figure>
-      <figure><i class="logo-slot" style="--s:32px"></i><figcaption>32</figcaption></figure>
-      <figure><i class="logo-slot" style="--s:64px"></i><figcaption>64</figcaption></figure>
-          </div>
+      <figure><svg class="lk" style="width:24px;height:24px" aria-hidden="true"><use href="#lk-x"/></svg><figcaption>24</figcaption></figure>
+      <figure><i class="logo-slot" style="--s:48px"></i><figcaption>48</figcaption></figure>
+      <figure><i class="logo-slot" style="--s:96px"></i><figcaption>96</figcaption></figure>
+      <figure><svg class="lk" style="width:120px;height:46px" aria-hidden="true"><use href="#lk-full"/></svg><figcaption>120</figcaption></figure>
+    </div>
+    <p class="ladder-note">{{Smallest sizes. Below 48px the icon drops to the crosshair alone.||最小尺寸。小于 48px 时只用准星。}}</p>
   </div>
 </section>
 
-<div class="spray" aria-hidden="true"></div>
-
-<!-- ───────────── LIGHT ───────────── -->
-<section id="light" class="sec light">
-  <div class="rig fx" data-fx="beams" id="rig">
-    <canvas id="fx-rig"></canvas>
-    <div class="rig-read tag"><span>{{Rig||灯架}}</span><b id="rig-deg">+00.0°</b></div>
-    <div class="rig-sides tag"><span class="s-ct">CT {{Legacy Blue||藏蓝}}</span><span class="s-t">T {{Cup Gold||鎏金}}</span></div>
-    <h2>{{Light takes<br>sides.||光，<br>分两路。}}</h2>
-    <p class="rig-how tag"><span class="rm-off">{{Move to steer, click to flash||移动控光，点击闪光}}</span><span class="rm-on">{{Static frame, reduced motion||静态画面，减弱动效}}</span></p>
-  </div>
-</section>
-
-<!-- ───────────── SMOKE / GLASS ───────────── -->
-<section id="smoke" class="sec smoke">
-  <svg class="arc" id="arc-smoke" viewBox="0 0 1200 420" aria-hidden="true">
-    <mask id="arc-m1" maskUnits="userSpaceOnUse" x="0" y="-200" width="1200" height="700"><path class="arc-mask" pathLength="1" d="M300 372 Q 480 -90 700 200"/></mask>
-    <mask id="arc-m2" maskUnits="userSpaceOnUse" x="0" y="-200" width="1200" height="700"><path class="arc-mask" pathLength="1" d="M700 200 Q 750 150 800 262"/></mask>
-    <path class="arc-plan" d="M300 372 Q 480 -90 700 200 Q 750 150 800 262"/>
-    <g mask="url(#arc-m1)"><path class="arc-line" id="arc-p1" d="M300 372 Q 480 -90 700 200"/><g class="arc-ticks" id="arc-t1"></g></g>
-    <g mask="url(#arc-m2)"><path class="arc-line" id="arc-p2" d="M700 200 Q 750 150 800 262"/></g>
-    <g class="arc-origin"><path d="M288 372h24M300 360v24"/></g>
-    <g class="arc-bounce"><path d="M692 200h16M700 192v16"/></g>
-    <g class="arc-ring"><circle cx="800" cy="262" r="26"/><circle cx="800" cy="262" r="38" class="r2"/><path d="M800 228v-10M800 296v10M766 262h-10M834 262h10"/></g>
-    <rect class="arc-head" id="arc-head" x="-5" y="-5" width="10" height="10"/>
-    <g class="arc-note"><text x="846" y="258">LINEUP 01</text><text x="846" y="274">1.8 S 1 BOUNCE</text></g>
-  </svg>
+<!-- SMOKE -->
+<section id="smoke" tabindex="-1" class="sec smoke">
   <div class="smoke-head">
-    <h2>{{Shoot the<br>smoke.||破雾<br>见金。}}</h2>
-    <p class="lead">{{Glass here is smoke: it drifts, scatters light, and opens where you hit it.||此处的玻璃即是烟：会流动，会散光，一击即开。}}</p>
+    <h2>{{Shoot the smoke||破雾见金}}</h2>
+    <p class="lead">{{Smoke is the glass here: it drifts, carries the key light, and opens where a round hits it.||烟即玻璃：缓缓流动，透出主光，子弹打中处便散开。}}</p>
   </div>
   <div class="smoke-plate fx" data-fx="smoke" id="smoke-plate">
     <div class="smoke-under" aria-hidden="true">
       <b lang="zh-Hans">金杯<br>为证</b>
-      <em>ONE CUP.<br>EVERY NATION.</em>
       <svg viewBox="0 0 400 400"><use href="#map"/></svg>
     </div>
     <canvas id="fx-smoke"></canvas>
     <canvas id="tracers" aria-hidden="true"></canvas>
     <span class="tag smoke-count"><b id="punch-n">30</b> / 30 <i>{{Hold to spray||按住扫射}}</i></span>
   </div>
-  <div class="glass reed g-ticket">
-    <span class="tag">{{Grand final||总决赛}}</span>
-    <b>MR12</b>
-    <span class="g-map">ATRIUM <i lang="zh-Hans">中庭</i></span>
-    <span class="tag g-no">No. 7355608</span>
-  </div>
-  <div class="glass moss g-pane"><span class="tag">{{Moss glass||苔纹玻璃}}</span><b>14</b><span class="tag">{{px radius, glass only||px 圆角，仅限玻璃}}</span></div>
 </section>
 
-<!-- ───────────── METAL ───────────── -->
-<section id="metal" class="sec metal">
-  <div class="metal-frag" aria-hidden="true">ISCC</div>
+<!-- METAL -->
+<section id="metal" tabindex="-1" class="sec metal">
   <div class="metal-cup fx" data-fx="cup"><canvas id="cup-metal"></canvas></div>
   <div class="metal-side">
-    <h2>{{Forged,<br>then lit.||百炼<br>之后。}}</h2>
+    <h2>{{Trophy finishes||奖杯质感}}</h2>
     <div class="finishes" role="group" aria-label="Finish">
-      <button type="button" data-finish="polished" aria-pressed="true"><b>{{Polished||抛光}}</b><span class="tag">{{Cup Gold mirror||鎏金 镜面}}</span></button>
-      <button type="button" data-finish="brushed" aria-pressed="false"><b>{{Brushed||拉丝}}</b><span class="tag">{{Cup Gold lathe grain||鎏金 车纹}}</span></button>
-      <button type="button" data-finish="chrome" aria-pressed="false"><b>{{Black chrome||玄铬}}</b><span class="tag">{{Arena Black mirror||玄黑 镜面}}</span></button>
-      <button type="button" data-finish="steel" aria-pressed="false"><b>{{Blue steel||蓝钢}}</b><span class="tag">{{Legacy Blue satin||藏蓝 缎面}}</span></button>
+      <button type="button" data-finish="polished" aria-pressed="true"><b>{{Polished||抛光}}</b><span class="tag">{{Cup Gold, mirror||鎏金，镜面}}</span></button>
+      <button type="button" data-finish="brushed" aria-pressed="false"><b>{{Brushed||拉丝}}</b><span class="tag">{{Cup Gold, lathe grain||鎏金，车纹}}</span></button>
+      <button type="button" data-finish="chrome" aria-pressed="false"><b>{{Black chrome||玄铬}}</b><span class="tag">{{Arena Black, mirror||玄黑，镜面}}</span></button>
+      <button type="button" data-finish="steel" aria-pressed="false"><b>{{Blue steel||蓝钢}}</b><span class="tag">{{Legacy Blue, satin||藏蓝，缎面}}</span></button>
     </div>
   </div>
 </section>
 
-<!-- ───────────── LIVE ───────────── -->
-<section id="live" class="sec live">
-  <div class="live-stage">
-    <div class="live-head"><h2>{{Live from<br>the final.||决赛，<br>直播中。}}</h2></div>
-    <div class="live-frame">
+<!-- LIVE -->
+<section id="live" tabindex="-1" class="sec live">
+  <div class="live-frame">
 <!--@hud-->
-    </div>
   </div>
   <div class="live-foot">
-    <p class="lead">{{One scripted round, looping. Kestrels defend in blue; Lanterns attack in gold.||一局循环演示。Kestrels 蓝方防守，Lanterns 金方进攻。}}</p>
-    <ul class="live-kit tag">
-      <li>{{Scorebug||比分条}}</li><li>{{Killfeed||击杀信息}}</li><li>{{Lower third||人名条}}</li><li>{{Veto strip||禁选条}}</li><li>{{Economy||经济}}</li><li>{{Round history||回合记录}}</li><li>{{Stinger||转场}}</li>
-    </ul>
+    <h2>{{Broadcast package||直播包装}}</h2>
+    <p class="lead">{{One scripted round on loop. Kestrels defend in blue, Lanterns attack in gold. Every piece ships as an OBS overlay in kit/overlays.||一局脚本回合循环播放。红隼蓝方防守，灯笼金方进攻。每个部件都在 kit/overlays 中提供 OBS 叠加层。}}</p>
   </div>
 </section>
 
-<!-- ───────────── COLOR ───────────── -->
-<section id="color" class="sec color">
+<!-- COLOR -->
+<section id="color" tabindex="-1" class="sec color">
+  <div class="color-head">
+    <h2>{{Color ratio||配色比例}}</h2>
+    <p class="lead">{{Arena Black carries 70, Legacy Blue 20, Cup Gold 10. Blue is always CT, gold is always T. Click a swatch to copy its hex.||玄黑占七成，藏蓝占二成，鎏金占一成。蓝色永远代表 CT，金色永远代表 T。点击色块即可复制色值。}}</p>
+  </div>
   <div class="ratio">
-    <div class="r-k">
-      <div class="color-head">
-    <h2>{{Blue defends.<br>Gold attacks.||蓝守，<br>金攻。}}</h2>
-    <p class="lead">{{The plate below is the ratio: 70 arena, 20 depth, 10 metal.||下方版面即比例：七成场、二成深、一成金。}}</p>
+    <button class="sw sw-k" data-hex="#0B0D10" type="button"><span class="tag">70</span><b>{{Arena Black||玄黑}}</b><code>#0B0D10</code></button>
+    <button class="sw sw-b" data-hex="#15294E" type="button"><span class="tag">20 CT</span><b>{{Legacy Blue||藏蓝}}</b><code>#15294E</code></button>
+    <button class="sw sw-g" data-hex="#C9A44C" type="button"><span class="tag">10 T</span><b>{{Cup Gold||鎏金}}</b><code>#C9A44C</code></button>
   </div>
-      <button class="sw sw-k" data-hex="#0B0D10" type="button"><span class="tag">70</span><b>{{Arena Black||玄黑}}</b><code>#0B0D10</code></button>
-      <div class="r-n">
-        <button class="sw sw-p" data-hex="#EFE9DA" type="button"><b>{{Parchment||素绢}}</b><code>#EFE9DA</code></button>
-        <button class="sw sw-s" data-hex="#9AA3B2" type="button"><b>{{Engraving Silver||刻银}}</b><code>#9AA3B2</code></button>
-        <button class="sw sw-l" data-hex="#E4CF9A" type="button"><b>{{Gold Light||浅金}}</b><code>#E4CF9A</code></button>
-      </div>
-    </div>
-    <button class="sw sw-b r-b" data-hex="#15294E" type="button"><span class="tag">20 CT</span><b>{{Legacy Blue||藏蓝}}</b><code>#15294E</code></button>
-    <button class="sw sw-g r-g" data-hex="#C9A44C" type="button"><span class="tag">10 T</span><b>{{Cup Gold||鎏金}}</b><code>#C9A44C</code></button>
+  <div class="r-n">
+    <button class="sw sw-p" data-hex="#EFE9DA" type="button"><b>{{Parchment||素绢}}</b><code>#EFE9DA</code></button>
+    <button class="sw sw-s" data-hex="#9AA3B2" type="button"><b>{{Engraving Silver||刻银}}</b><code>#9AA3B2</code></button>
+    <button class="sw sw-l" data-hex="#E4CF9A" type="button"><b>{{Gold Light||浅金}}</b><code>#E4CF9A</code></button>
   </div>
 </section>
 
-<!-- ───────────── TYPE ───────────── -->
-<section id="type" class="sec type">
-  <div class="ty-a" aria-hidden="true">GRAND FINAL</div>
+<!-- TYPE -->
+<section id="type" tabindex="-1" class="sec type">
+  <div class="ty-a" aria-hidden="true">MATCH POINT</div>
   <div class="ty-row">
-    <h2>{{Set in broadcast gothic.||字，如其赛。}}</h2>
+    <h2>{{Typefaces||字体}}</h2>
     <span class="tag">Big Shoulders Display 900</span>
   </div>
-  <div class="ty-b" lang="zh-Hans" aria-hidden="true">万国同场</div>
+  <div class="ty-b" lang="zh-Hans" aria-hidden="true">红隼对灯笼</div>
   <div class="ty-grid">
-    <div class="ty-num"><b>7<i>:</i>6</b><b>1:55</b><b>$16,000</b><span class="tag">{{Tabular numerals||等宽数字}}</span></div>
+    <div class="ty-num">
+      <b><span class="dg">7</span><i>:</i><span class="dg">6</span></b>
+      <b><span class="dg">1</span><i>:</i><span class="dg">5</span><span class="dg">5</span></b>
+      <b>$<span class="dg">1</span><span class="dg">6</span>,<span class="dg">0</span><span class="dg">0</span><span class="dg">0</span></b>
+      <span class="tag">{{Fixed digit cells||定宽数位}}</span>
+    </div>
     <div class="ty-body">
       <p>Twelve rounds a half. First to thirteen takes the map.</p>
       <p lang="zh-Hans" class="cnb">半场十二局，先取十三局者胜。</p>
@@ -237,40 +181,36 @@
   </div>
 </section>
 
-<div class="spray" aria-hidden="true"></div>
-
-<!-- ───────────── POSTERS ───────────── -->
-<section id="posters" class="sec posters">
-  <h2>{{On the wall.||上墙。}}</h2>
-  <div class="wall">
+<!-- POSTERS -->
+<section id="posters" tabindex="-1" class="sec posters">
+  <h2>{{Posters||海报}}</h2>
+  <div class="wall" tabindex="0" role="region" aria-label="Posters">
     <article class="po po-key fx" data-fx="beams">
       <canvas id="fx-poster"></canvas>
       <i class="logo-slot"></i>
       <b class="po-v" lang="zh-Hans">百炼成徽</b>
-      <div class="po-f"><span>GRAND FINAL</span><span>26</span></div>
+      <div class="po-f"><span>DECEMBER 2026</span><span>26</span></div>
     </article>
     <article class="po po-team">
       <div class="po-big" aria-hidden="true">KES</div>
-      <svg class="po-spray" viewBox="0 0 120 300" aria-hidden="true"></svg>
       <i class="logo-slot po-slot"></i>
-      <div class="po-t"><b>KESTRELS</b><span>Harbour Collegiate <i lang="zh-Hans">海港书院</i></span></div>
+      <div class="po-t"><b>KESTRELS</b><span>Harbour Collegiate, HK</span><span><i lang="zh-Hans">海港书院，香港</i></span></div>
       <ol><li>kite</li><li>ninefold</li><li>mossglass</li><li>odd1</li><li>quill</li></ol>
     </article>
     <article class="po po-veto">
       <i class="logo-slot po-slot"></i>
-      <div class="po-vh"><b>{{VETO||禁选}}</b><span>BO3 {{Semi-final||半决赛}}</span></div>
+      <div class="po-vh"><b>{{VETO||禁选}}</b><span>BO3 {{Grand final||总决赛}}</span></div>
       <ul>
+        <li class="ban"><b>QUAD</b><i lang="zh-Hans">方院</i><em>KES</em></li>
+        <li class="ban"><b>ARCHIVE</b><i lang="zh-Hans">档案馆</i><em>LAN</em></li>
+        <li class="pick"><b>CLOISTER</b><i lang="zh-Hans">回廊</i><em>KES</em></li>
+        <li class="pick"><b>ATRIUM</b><i lang="zh-Hans">中庭</i><em>LAN</em></li>
         <li class="ban"><b>REFECTORY</b><i lang="zh-Hans">膳堂</i><em>KES</em></li>
-        <li class="ban"><b>BOATHOUSE</b><i lang="zh-Hans">船坞</i><em>LAN</em></li>
-        <li class="pick"><b>ATRIUM</b><i lang="zh-Hans">中庭</i><em>KES</em></li>
-        <li class="pick"><b>CLOISTER</b><i lang="zh-Hans">回廊</i><em>LAN</em></li>
-        <li class="ban"><b>ARCHIVE</b><i lang="zh-Hans">档案馆</i><em>KES</em></li>
         <li class="ban"><b>OBSERVATORY</b><i lang="zh-Hans">观星台</i><em>LAN</em></li>
-        <li class="dec"><b>QUAD</b><i lang="zh-Hans">方院</i><em>{{DECIDER||决胜}}</em></li>
+        <li class="dec"><b>BOATHOUSE</b><i lang="zh-Hans">船坞</i><em>{{DECIDER||决胜}}</em></li>
       </ul>
     </article>
     <article class="po po-cn">
-      <svg class="po-arc" viewBox="0 0 300 400" aria-hidden="true"><path pathLength="1" d="M20 380 Q 150 -120 262 250"/><circle cx="262" cy="250" r="16"/><circle cx="262" cy="250" r="3.5"/></svg>
       <b class="po-v2" lang="zh-Hans"><span>金杯为证</span><span>万国同场</span></b>
       <div class="po-f"><span>ONE CUP. EVERY NATION.</span><i class="logo-slot"></i></div>
     </article>
@@ -280,15 +220,17 @@
 </main>
 
 <footer class="foot">
-  <div class="foot-big" aria-hidden="true">GG</div>
+  <svg class="lk lk-foot" role="img" aria-label="ISCC"><use href="#lk-full"/></svg>
   <div class="foot-c">
-    <p>{{Concept only. Every school, team, player, map and result on this page is invented. Not affiliated with or endorsed by Valve.||纯属概念设计。页面中的学校、战队、选手、地图与赛果均为虚构，与 Valve 无任何关联。}}</p>
-    <button class="btn" id="tok-copy" type="button"><svg class="ic"><use href="#i-copy"/></svg>{{Copy tokens||复制色板变量}}</button>
+    <p>{{Logo files, tokens, eleven OBS overlays, After Effects templates and A4 posters are in the kit folder beside this page.||标志文件、色板变量、十一个 OBS 叠加层、After Effects 模板与 A4 海报，均在本页同级的 kit 文件夹中。}}</p>
+    <button class="btn" id="tok-copy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>{{Copy tokens||复制色板变量}}</button>
   </div>
-  <div class="foot-r tag"><i class="logo-slot"></i><span>ISCC 26</span><span lang="zh-Hans">百炼成徽</span><span>Big Shoulders, Archivo, Noto Serif SC, Noto Sans SC (OFL)</span></div>
+  <div class="foot-r">
+    <p>{{Concept only. Every school, team, player, map and result on this page is invented. Not affiliated with or endorsed by Valve.||纯属概念设计。页面中的学校、战队、选手、地图与赛果均为虚构，与 Valve 无任何关联。}}</p>
+    <p>Big Shoulders Display, Archivo, Noto Serif SC, Noto Sans SC (OFL)</p>
+  </div>
 </footer>
 
-<div class="stinger" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="toast" role="status" aria-live="polite"></div>
 
 <!--@js-->

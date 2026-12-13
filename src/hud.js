@@ -76,7 +76,7 @@
   function model(abs) {
     var lap = Math.floor(abs / LOOP), tl = abs - lap * LOOP, eff = lap, lt = tl, rolled = false;
     if (tl >= RESET) { eff = lap + 1; lt = 0; rolled = true; }
-    var P = eff % 2;
+    var P = ((eff % 2) + 2) % 2;
     return { P: P, lt: lt, tl: tl, rolled: rolled, E: P ? E_BOOM : E_DEF };
   }
   function hpAt(n, P, lt) {
@@ -193,13 +193,13 @@
       var L = h.l3, cast = P === 1;
       L.classList.toggle('cast', cast); L.classList.toggle('t', !cast);
       $('.l3-h').textContent = cast ? 'Iris Calder' : 'ember';
-      $('.l3-sub').innerHTML = cast ? bi('PLAY-BY-PLAY, CASTER', '解说，主持') : bi('Northgate Academy, ENTRY', '北门学堂，突破手');
+      $('.l3-sub').innerHTML = cast ? bi('PLAY-BY-PLAY CASTER', '主解说') : bi('Northgate Academy, ENTRY', '北门学堂，突破手');
       $('.l3-k').textContent = '17'; $('.l3-d').textContent = '11'; $('.l3-adr').textContent = '81.4';
     }
 
     /* banner + stinger */
     if (ended && ch('bnc', P)) {
-      var w = ctWin ? ['KESTRELS WIN', '红隼 获胜'] : ['LANTERNS WIN', '灯笼 获胜'];
+      var w = ctWin ? ['KESTRELS WIN', '红隼获胜'] : ['LANTERNS WIN', '灯笼获胜'];
       var sub = ctWin ? ['ROUND ' + round + ' BOMB DEFUSED', '第' + round + '局 炸弹已拆除'] : ['ROUND ' + round + ' BOMB DETONATED', '第' + round + '局 炸弹已引爆'];
       $('.bn-m .le').textContent = w[0]; $('.bn-m .lz').textContent = w[1];
       $('.bn-t .le').textContent = sub[0]; $('.bn-t .lz').textContent = sub[1];
@@ -244,11 +244,11 @@
         var k = KILLS[v[0]], row = document.createElement('div');
         row.className = 'kr ' + SIDE[k[1]]; row.dataset.k = v[0];
         var a = document.createElement('span'); a.className = 'kn';
-        var s1 = document.createElement('i'); s1.className = 'sq ' + SIDE[k[1]]; a.appendChild(s1); a.appendChild(document.createTextNode(k[1]));
+        var s1 = document.createElement('i'); s1.className = 'sq ' + SIDE[k[1]]; a.appendChild(s1); var n1 = document.createElement('b'); n1.className = 'nm'; n1.textContent = k[1]; a.appendChild(n1);
         var ic = document.createElement('span'); ic.className = 'ics';
         ic.innerHTML = ICON.bar + k[3].map(function (x) { return ICON[x]; }).join('');
         var b = document.createElement('span'); b.className = 'kn v';
-        var s2 = document.createElement('i'); s2.className = 'sq dead'; b.appendChild(s2); b.appendChild(document.createTextNode(k[2]));
+        var s2 = document.createElement('i'); s2.className = 'sq dead'; b.appendChild(s2); var n2 = document.createElement('b'); n2.className = 'nm'; n2.textContent = k[2]; b.appendChild(n2);
         var w = document.createElement('span'); w.className = 'wc'; w.textContent = k[4];
         [a, ic, b, w].forEach(function (n) { row.appendChild(n); });
         h.kf.appendChild(row);
@@ -265,7 +265,7 @@
   /* ---- loop control ---- */
   function frameStep(now) {
     if (!running) return;
-    var dt = Math.min(100, now - last); last = now;
+    var dt = Math.max(0, Math.min(100, now - last)); last = now;
     el += dt;
     paint(el);
     raf = requestAnimationFrame(frameStep);

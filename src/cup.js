@@ -209,7 +209,7 @@
 
     var gl = null, prog = null, U = {}, buf = null;
     function init() {
-      gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+      gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'default' });
       if (!gl) return false;
       function sh(type, src) {
         var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);

@@ -46,7 +46,7 @@
           "index.html"
         ],
         "createdAt": "2026-12-13T07:38:23.927Z",
-        "reason": "agent: the two flagged texts are the decorative aria-hidden ghost type ('ISCC' behind the cup, 'KES' on the team poster); reading text passes 4.5:1"
+        "reason": "agent: the only flagged text is the aria-hidden ghost team tag 'KES' on the team poster (Arena Black at 42% on Legacy Blue); reading text is parchment or ink on its plate"
       },
       {
         "rule": "cramped-padding",
@@ -65,6 +65,15 @@
         ],
         "createdAt": "2026-12-13T07:39:21.963Z",
         "reason": "agent: flagged node is the full-bleed A4 artboard (.sheet); its edges are the trim, children are positioned art"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "kit/banners/ISCC-banner-800x800.html"
+        ],
+        "createdAt": "2026-12-13T08:33:03.584Z",
+        "reason": "agent: the flagged div is the full-bleed 800x800 artboard itself; its type sits inset from the art edge"
       }
     ]
   }

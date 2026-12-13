@@ -204,7 +204,7 @@
       return true;
     }
     try {
-      var attrs = { alpha: cfg.alpha, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' };
+      var attrs = { alpha: cfg.alpha, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'default' };
       gl = canvas.getContext('webgl', attrs) || canvas.getContext('experimental-webgl', attrs);
     } catch (e) { gl = null; }
     if (!gl || !build()) { fail(); return; }

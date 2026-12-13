@@ -1,4 +1,4 @@
-# ISCC — International Schools CS2 Championships
+# ISCC, International Schools CS2 Championships
 
 **国际学校CS2锦标赛**  
 **百炼成徽 Earn your crest.**

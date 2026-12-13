@@ -32,7 +32,7 @@
     --sbw:calc(var(--p)*660);--sbh:calc(var(--p)*52);--midw:calc(var(--p)*110);
     --f-sc:calc(var(--p)*38);--f-tag:calc(var(--p)*28);--tabh:calc(var(--p)*28);--f-clk:calc(var(--p)*24);
     --hw:calc(var(--p)*12);--hh:calc(var(--p)*5);--hg:calc(var(--p)*3);
-    --rds:calc(var(--p)*190);--kfw:calc(var(--p)*268);--kfh:calc(var(--p)*30);--kfg:calc(var(--p)*3);
+    --rds:calc(var(--p)*190);--kfw:calc(var(--p)*300);--kfh:calc(var(--p)*30);--kfg:calc(var(--p)*3);
     --rww:calc(var(--p)*272);--rwh:calc(var(--p)*46);--rwg:calc(var(--p)*4);--rwt:calc(var(--p)*262);
     --f-hp:calc(var(--p)*24);--fpw:calc(var(--p)*560);--fph:calc(var(--p)*88);
     --ecw:calc(var(--p)*470);--vtw:calc(var(--p)*780);--vth:calc(var(--p)*50);
@@ -134,6 +134,7 @@
 .bc .kr.ct{border-right-color:var(--side-ct)}
 .bc .kr .kn{flex:1;min-width:0;display:flex;align-items:center;gap:calc(var(--p)*8);overflow:hidden}
 .bc .kr .kn:last-of-type{color:var(--ink2)}
+.bc .kr .nm{font-weight:inherit;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .bc .kr .kn.v{justify-content:flex-start}
 .bc .kr .sq{width:calc(var(--p)*8);height:calc(var(--p)*8);background:var(--side-t);flex:none}
 .bc .kr .sq.ct{background:var(--side-ct)}

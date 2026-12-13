@@ -23,7 +23,7 @@ The primary mark is the lineup logo in `logos/lineup/`: use `iscc-lineup-full-da
 
 To test a different mark:
 
-- **Concept page (`index.html`)**: open the Mark plate and use "Try another mark". Opaque images are keyed and trimmed automatically.
+- **Concept page (`index.html`)**: replace the SVGs in `logos/lineup/` and run `python3 tools/build.py`; the page inlines them.
 - **OBS overlays**: pass `logo=<url>` to any page.
 - **After Effects**: replace the contents of the precomp `LOGO (replace me)`; every template references it.
 
