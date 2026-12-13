@@ -56,6 +56,15 @@
         ],
         "createdAt": "2026-12-13T07:38:23.935Z",
         "reason": "agent: flagged nodes are full-bleed media containers (cover, light rig, HUD frame, arena tiles) and the broadcast HUD's edge-to-edge rows, built per docs/broadcast-research.md"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "kit/poster/a4.src.html"
+        ],
+        "createdAt": "2026-12-13T07:39:21.963Z",
+        "reason": "agent: flagged node is the full-bleed A4 artboard (.sheet); its edges are the trim, children are positioned art"
       }
     ]
   }
