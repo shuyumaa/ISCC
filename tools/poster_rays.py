@@ -107,5 +107,5 @@ def render(fmt, theme):
 
 if __name__ == '__main__':
     for f in FMT:
-        for t in ('dark', 'light'):
+        for t in ('dark',):
             render(f, t)

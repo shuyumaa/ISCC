@@ -10,7 +10,7 @@
 <!--@css-->
 </head>
 <body data-theme="dark" data-lang="en">
-<script>try{var b=document.body,m=document.querySelector('meta[name=theme-color]');if(localStorage.getItem('iscc-theme')==='light'){b.dataset.theme='light';m.content='#F2EEE3'}if(localStorage.getItem('iscc-lang')==='zh')b.dataset.lang='zh'}catch(e){}</script>
+<script>try{if(localStorage.getItem('iscc-lang')==='zh')document.body.dataset.lang='zh'}catch(e){}</script>
 
 <svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
   <defs>
@@ -50,11 +50,10 @@
 <header class="bar">
   <a class="bar-id" href="#cover" data-go="cover" aria-label="ISCC, top">
     <i class="logo-slot" aria-hidden="true"></i><b>ISCC</b>
-    <span>{{Visual concept · 26||视觉概念 · 二六}}</span>
+    <span>{{Visual concept 26||视觉概念 二六}}</span>
   </a>
   <div class="bar-act">
     <button class="btn" id="t-map" type="button" aria-expanded="false" aria-controls="radar"><svg class="ic"><use href="#i-map"/></svg><span>{{Map||地图}}</span></button>
-    <button class="btn sq" id="t-theme" type="button" aria-label="Switch arena"><svg class="ic"><use href="#i-sun" class="on-dark"/><use href="#i-moon" class="on-light"/></svg></button>
     <button class="btn" id="t-lang" type="button" aria-label="Switch language"><span class="le">中文</span><span class="lz">EN</span></button>
   </div>
 </header>
@@ -85,7 +84,7 @@
   <div class="cover-foot">
     <span class="cn-lock" lang="zh-Hans">金杯为证，万国同场</span>
     <span>One cup. Every nation.</span>
-    <span class="cover-r">{{Round 01 · scroll||第一局 · 下行}}</span>
+    <span class="cover-r">{{Round 01 scroll||第一局 下行}}</span>
   </div>
 </section>
 
@@ -106,7 +105,7 @@
     <p class="lead">{{One stroke: a written e for the school, a throw for the game, a crosshair where it lands.||一笔：手写的 e 是学校，抛物线是比赛，落点是准星。}}</p>
     <div class="arena-test">
       <div class="at at-k"><i class="logo-slot"></i><span class="tag">{{Arena||玄黑}}</span></div>
-      <div class="at at-p"><i class="logo-slot"></i><span class="tag">{{Porcelain||素瓷}}</span></div>
+      <div class="at at-p"><i class="logo-slot"></i><span class="tag">{{Paper||白纸}}</span></div>
       <div class="at at-g"><i class="logo-slot"></i><span class="tag">{{Reversal||鎏金}}</span></div>
       <div class="at at-b"><i class="logo-slot"></i><span class="tag">{{CT field||藏蓝}}</span></div>
     </div>
@@ -125,9 +124,9 @@
   <div class="rig fx" data-fx="beams" id="rig">
     <canvas id="fx-rig"></canvas>
     <div class="rig-read tag"><span>{{Rig||灯架}}</span><b id="rig-deg">+00.0°</b></div>
-    <div class="rig-sides tag"><span class="s-ct">CT · {{Legacy Blue||藏蓝}}</span><span class="s-t">T · {{Cup Gold||鎏金}}</span></div>
+    <div class="rig-sides tag"><span class="s-ct">CT {{Legacy Blue||藏蓝}}</span><span class="s-t">T {{Cup Gold||鎏金}}</span></div>
     <h2>{{Light takes<br>sides.||光，<br>分两路。}}</h2>
-    <p class="rig-how tag"><span class="rm-off">{{Move to steer · click to flash||移动控光 · 点击闪光}}</span><span class="rm-on">{{Static frame · reduced motion||静态画面 · 减弱动效}}</span></p>
+    <p class="rig-how tag"><span class="rm-off">{{Move to steer, click to flash||移动控光，点击闪光}}</span><span class="rm-on">{{Static frame, reduced motion||静态画面，减弱动效}}</span></p>
   </div>
 </section>
 
@@ -143,7 +142,7 @@
     <g class="arc-bounce"><path d="M692 200h16M700 192v16"/></g>
     <g class="arc-ring"><circle cx="800" cy="262" r="26"/><circle cx="800" cy="262" r="38" class="r2"/><path d="M800 228v-10M800 296v10M766 262h-10M834 262h10"/></g>
     <rect class="arc-head" id="arc-head" x="-5" y="-5" width="10" height="10"/>
-    <g class="arc-note"><text x="846" y="258">LINEUP 01</text><text x="846" y="274">1.8 S · 1 BOUNCE</text></g>
+    <g class="arc-note"><text x="846" y="258">LINEUP 01</text><text x="846" y="274">1.8 S 1 BOUNCE</text></g>
   </svg>
   <div class="smoke-head">
     <h2>{{Shoot the<br>smoke.||破雾<br>见金。}}</h2>
@@ -175,10 +174,10 @@
   <div class="metal-side">
     <h2>{{Forged,<br>then lit.||百炼<br>之后。}}</h2>
     <div class="finishes" role="group" aria-label="Finish">
-      <button type="button" data-finish="polished" aria-pressed="true"><b>{{Polished||抛光}}</b><span class="tag">{{Cup Gold · mirror||鎏金 · 镜面}}</span></button>
-      <button type="button" data-finish="brushed" aria-pressed="false"><b>{{Brushed||拉丝}}</b><span class="tag">{{Cup Gold · lathe grain||鎏金 · 车纹}}</span></button>
-      <button type="button" data-finish="chrome" aria-pressed="false"><b>{{Black chrome||玄铬}}</b><span class="tag">{{Arena Black · mirror||玄黑 · 镜面}}</span></button>
-      <button type="button" data-finish="steel" aria-pressed="false"><b>{{Blue steel||蓝钢}}</b><span class="tag">{{Legacy Blue · satin||藏蓝 · 缎面}}</span></button>
+      <button type="button" data-finish="polished" aria-pressed="true"><b>{{Polished||抛光}}</b><span class="tag">{{Cup Gold mirror||鎏金 镜面}}</span></button>
+      <button type="button" data-finish="brushed" aria-pressed="false"><b>{{Brushed||拉丝}}</b><span class="tag">{{Cup Gold lathe grain||鎏金 车纹}}</span></button>
+      <button type="button" data-finish="chrome" aria-pressed="false"><b>{{Black chrome||玄铬}}</b><span class="tag">{{Arena Black mirror||玄黑 镜面}}</span></button>
+      <button type="button" data-finish="steel" aria-pressed="false"><b>{{Blue steel||蓝钢}}</b><span class="tag">{{Legacy Blue satin||藏蓝 缎面}}</span></button>
     </div>
   </div>
 </section>
@@ -214,8 +213,8 @@
         <button class="sw sw-l" data-hex="#E4CF9A" type="button"><b>{{Gold Light||浅金}}</b><code>#E4CF9A</code></button>
       </div>
     </div>
-    <button class="sw sw-b r-b" data-hex="#15294E" type="button"><span class="tag">20 · CT</span><b>{{Legacy Blue||藏蓝}}</b><code>#15294E</code></button>
-    <button class="sw sw-g r-g" data-hex="#C9A44C" type="button"><span class="tag">10 · T</span><b>{{Cup Gold||鎏金}}</b><code>#C9A44C</code></button>
+    <button class="sw sw-b r-b" data-hex="#15294E" type="button"><span class="tag">20 CT</span><b>{{Legacy Blue||藏蓝}}</b><code>#15294E</code></button>
+    <button class="sw sw-g r-g" data-hex="#C9A44C" type="button"><span class="tag">10 T</span><b>{{Cup Gold||鎏金}}</b><code>#C9A44C</code></button>
   </div>
 </section>
 
@@ -224,7 +223,7 @@
   <div class="ty-a" aria-hidden="true">GRAND FINAL</div>
   <div class="ty-row">
     <h2>{{Set in broadcast gothic.||字，如其赛。}}</h2>
-    <span class="tag">Big Shoulders Display · 900</span>
+    <span class="tag">Big Shoulders Display 900</span>
   </div>
   <div class="ty-b" lang="zh-Hans" aria-hidden="true">万国同场</div>
   <div class="ty-grid">
@@ -232,9 +231,9 @@
     <div class="ty-body">
       <p>Twelve rounds a half. First to thirteen takes the map.</p>
       <p lang="zh-Hans" class="cnb">半场十二局，先取十三局者胜。</p>
-      <span class="tag">Archivo 400 · Noto Sans SC 400</span>
+      <span class="tag">Archivo 400, Noto Sans SC 400</span>
     </div>
-    <div class="ty-cn"><b lang="zh-Hans">徽</b><span class="tag">Noto Serif SC · 900</span></div>
+    <div class="ty-cn"><b lang="zh-Hans">徽</b><span class="tag">Noto Serif SC 900</span></div>
   </div>
 </section>
 
@@ -259,7 +258,7 @@
     </article>
     <article class="po po-veto">
       <i class="logo-slot po-slot"></i>
-      <div class="po-vh"><b>{{VETO||禁选}}</b><span>BO3 · {{Semi-final||半决赛}}</span></div>
+      <div class="po-vh"><b>{{VETO||禁选}}</b><span>BO3 {{Semi-final||半决赛}}</span></div>
       <ul>
         <li class="ban"><b>REFECTORY</b><i lang="zh-Hans">膳堂</i><em>KES</em></li>
         <li class="ban"><b>BOATHOUSE</b><i lang="zh-Hans">船坞</i><em>LAN</em></li>
@@ -286,7 +285,7 @@
     <p>{{Concept only. Every school, team, player, map and result on this page is invented. Not affiliated with or endorsed by Valve.||纯属概念设计。页面中的学校、战队、选手、地图与赛果均为虚构，与 Valve 无任何关联。}}</p>
     <button class="btn" id="tok-copy" type="button"><svg class="ic"><use href="#i-copy"/></svg>{{Copy tokens||复制色板变量}}</button>
   </div>
-  <div class="foot-r tag"><i class="logo-slot"></i><span>ISCC · 26</span><span lang="zh-Hans">百炼成徽</span><span>Big Shoulders · Archivo · Noto Serif SC · Noto Sans SC — OFL</span></div>
+  <div class="foot-r tag"><i class="logo-slot"></i><span>ISCC 26</span><span lang="zh-Hans">百炼成徽</span><span>Big Shoulders, Archivo, Noto Serif SC, Noto Sans SC (OFL)</span></div>
 </footer>
 
 <div class="stinger" aria-hidden="true"><i></i><i></i><i></i><i></i></div>

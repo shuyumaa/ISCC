@@ -6,7 +6,7 @@ const OUT = path.resolve(__dirname, '../kit/poster');
 const DATE = process.argv[2] ? '&date=' + encodeURIComponent(process.argv[2]) : '';
 (async () => {
   const b = await chromium.launch();
-  for (const fmt of ['landscape', 'portrait']) for (const theme of ['dark', 'light']) for (const bleed of [0, 3]) {
+  for (const fmt of ['landscape', 'portrait']) for (const theme of ['dark']) for (const bleed of [0, 3]) {
     const W = (fmt === 'landscape' ? 297 : 210) + 2 * bleed, H = (fmt === 'landscape' ? 210 : 297) + 2 * bleed;
     const tag = `ISCC-A4-${fmt}-${theme}` + (bleed ? '-bleed3mm' : '');
     const p = await b.newPage({ viewport: { width: Math.ceil(W / 25.4 * 96), height: Math.ceil(H / 25.4 * 96) }, deviceScaleFactor: bleed ? 1 : 300 / 96 });

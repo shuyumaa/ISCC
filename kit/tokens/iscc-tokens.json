@@ -33,19 +33,16 @@
         "$type": "color"
       }
     },
-    "lightArena": {
-      "porcelain": {
-        "$value": "#F2EEE3",
-        "$type": "color"
-      },
+    "print": {
       "ink": {
         "$value": "#14161C",
-        "$type": "color"
-      },
-      "inkGold": {
-        "$value": "#7A5D22",
         "$type": "color",
-        "$description": "text-safe gold"
+        "$description": "logo and type on paper"
+      },
+      "paper": {
+        "$value": "#FFFFFF",
+        "$type": "color",
+        "$description": "white paper"
       }
     },
     "arena": {
@@ -96,56 +93,6 @@
         },
         "glassEdge": {
           "$value": "rgba(239,233,218,.16)",
-          "$type": "color"
-        }
-      },
-      "light": {
-        "ground": {
-          "$value": "#F2EEE3",
-          "$type": "color"
-        },
-        "plate": {
-          "$value": "#FAF7EF",
-          "$type": "color"
-        },
-        "stage": {
-          "$value": "#E9E1CD",
-          "$type": "color"
-        },
-        "ink": {
-          "$value": "#14161C",
-          "$type": "color"
-        },
-        "ink2": {
-          "$value": "#5B6470",
-          "$type": "color"
-        },
-        "gold": {
-          "$value": "#7A5D22",
-          "$type": "color"
-        },
-        "sideCt": {
-          "$value": "#15294E",
-          "$type": "color"
-        },
-        "sideT": {
-          "$value": "#7A5D22",
-          "$type": "color"
-        },
-        "hair": {
-          "$value": "rgba(122,93,34,.35)",
-          "$type": "color"
-        },
-        "edge": {
-          "$value": "rgba(20,22,28,.14)",
-          "$type": "color"
-        },
-        "glass": {
-          "$value": "rgba(250,247,239,.68)",
-          "$type": "color"
-        },
-        "glassEdge": {
-          "$value": "rgba(20,22,28,.12)",
           "$type": "color"
         }
       }

@@ -13,10 +13,8 @@ function copy(text,en,zh){
   else{toast('Copy failed. Select the text and copy it.','复制失败，请手动选择')}}
 
 /* arena + tongue */
-function setTheme(t){B.dataset.theme=t;store.set('iscc-theme',t);$('meta[name=theme-color]').content=t==='light'?'#F2EEE3':'#0B0D10';fx.forEach(function(c){if(c&&c.theme)c.theme(t)})}
 function setLang(l){B.dataset.lang=l;store.set('iscc-lang',l);document.documentElement.lang=l==='zh'?'zh-Hans':'en';document.title=l==='zh'?'ISCC — 视觉概念':'ISCC — Visual Concept'}
 setLang(B.dataset.lang==='zh'?'zh':'en');
-$('#t-theme').onclick=function(){setTheme(B.dataset.theme==='dark'?'light':'dark')};
 $('#t-lang').onclick=function(){setLang(B.dataset.lang==='en'?'zh':'en')};
 
 /* light, smoke, metal */
@@ -45,7 +43,7 @@ function norm(e,el){var r=el.getBoundingClientRect();return [(e.clientX-r.left)/
 /* tactical feed behind the HUD: authored map, never a real one */
 var feed=$('.bc-feed');
 if(feed){feed.innerHTML='<svg class="feed-map" viewBox="-330 -160 1060 596" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#map" width="400" height="400"/>'
- +'<g class="feed-lbl"><text x="330" y="48">A · ATRIUM</text><text x="34" y="60">B · ARCHIVE</text><text x="212" y="214">QUAD</text><text x="352" y="250">CLOISTER</text><text x="18" y="300">STACKS</text><text x="166" y="394">GATE</text><text x="170" y="30">HALL</text></g>'
+ +'<g class="feed-lbl"><text x="330" y="48">A ATRIUM</text><text x="34" y="60">B ARCHIVE</text><text x="212" y="214">QUAD</text><text x="352" y="250">CLOISTER</text><text x="18" y="300">STACKS</text><text x="166" y="394">GATE</text><text x="170" y="30">HALL</text></g>'
  +'<g class="feed-ct"><path d="M312 100h9v9h-9zM346 72h9v9h-9zM196 112h9v9h-9zM70 96h9v9h-9zM92 124h9v9h-9z"/></g>'
  +'<g class="feed-t"><circle cx="338" cy="262" r="5"/><circle cx="330" cy="300" r="5"/><circle cx="200" cy="262" r="5"/><circle cx="214" cy="300" r="5"/><circle cx="74" cy="316" r="5"/></g>'
  +'<path class="feed-arc" pathLength="1" d="M338 262Q372 150 326 104"/><circle class="feed-ring" cx="326" cy="104" r="20"/>'
@@ -102,7 +100,7 @@ B.classList.add('js');
   var sp=$('#smoke-plate'),cv=$('#tracers'),pn=$('#punch-n');if(!sp||!cv)return;
   var cx=cv.getContext('2d'),shots=[],ammo=30,idx=0,timer=null,reload=null,aim=[.5,.5],raf=0,W=0,H=0,dpr=1;
   function size(){var r=sp.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
-  function ink(){return B.dataset.theme==='light'?'20,22,28':'239,233,218'}
+  function ink(){return '239,233,218'}
   function fire(){
     if(ammo<=0){stop();return}
     var k=SPRAY[Math.min(idx,SPRAY.length-1)],x=aim[0]+k[0]*1.5/Math.max(W,1),y=aim[1]+k[1]*1.5/Math.max(H,1);

@@ -33,6 +33,8 @@ ISCC (International Schools CS2 Championships / 国际学校CS2锦标赛) is a b
   - One easing, `cubic-bezier(.16,1,.3,1)`.
   - Reduced motion gets complete static frames.
   - Text contrast at least 4.5:1, or 3:1 for large display.
+- **Dark only:** no light or cream theme.
+- **No middle dots:** never use the middle dot (U+00B7) as a separator. Use a space, a comma or a line break.
 - **Languages:** both, always. EN and 中文 swap without moving anything.
 - **Copy:**
   - No "N things, one thing" headlines in either language, and no kickers above headings.
@@ -48,8 +50,8 @@ ISCC (International Schools CS2 Championships / 国际学校CS2锦标赛) is a b
 | Posters | `python3 tools/poster_rays.py && python3 tools/poster_build.py && node tools/poster.js "December 2026"` |
 | Banners | `python3 tools/banner_build.py` (`--no-rays` to keep the light) |
 | SVG hygiene (no text, font-family, currentColor) | `python3 tools/kit_validate_svg.py` |
-| Page screenshots | `node tools/dev/shots.js <outDir> <width> <dark\|light> <en\|zh> [sections]` |
+| Page screenshots | `node tools/dev/shots.js <outDir> <width> dark <en\|zh> [sections]` |
 | HUD tests (layout stability, loop, reduced motion) | `node tools/dev/test-hud.js` |
 | After Effects scripts (mock runtime) | `cd tools/ae_mock && npm install && node run.js` |
 
-Look at what you change: screenshot at 1440, 960 and 390, dark and light, EN and 中文, before calling it done.
+Look at what you change: screenshot at 1440, 960 and 390, in EN and 中文, before calling it done.

@@ -44,7 +44,7 @@
   if (Q.has('veto')) S.veto = Q.get('veto').split(',').map(function (x) { var p = x.split(':'); return { map: p[0].toUpperCase(), type: p[1] || 'ban', by: p[2] || '' }; });
   if (Q.has('hist')) S.hist = Q.get('hist');
   if (S.lang !== 'zh') S.lang = 'en';
-  if (S.theme !== 'light') S.theme = 'dark';
+  S.theme = 'dark';                     // ISCC is dark-only
 
   /* ---------------- helpers ---------------- */
   var cache = new WeakMap();
@@ -81,7 +81,7 @@
     root.innerHTML =
       '<div class="sb"><div class="sb-bar">' + team('ct') + '<div class="sb-mid"><i class="logo-slot" style="--s:28px" aria-hidden="true"></i></div>' + team('t') + '<i class="sb-bomb"></i><i class="sb-def"></i></div>' +
       '<div class="sb-tab" data-st="def"><span class="sb-mp ct"></span><span class="sb-clk"></span><span class="sb-lb">' +
-      '<span class="lbl l-def">MR12 · ' + bi('ROUND <b class="rn"></b>', '第<b class="rn"></b>局') + '</span><span class="lbl l-bomb">' + bi('BOMB PLANTED', '炸弹已安放') + '</span><span class="lbl l-res">' + bi('', '') + '</span></span><span class="sb-mp t"></span></div>' +
+      '<span class="lbl l-def">MR12 ' + bi('ROUND <b class="rn"></b>', '第<b class="rn"></b>局') + '</span><span class="lbl l-bomb">' + bi('BOMB PLANTED', '炸弹已安放') + '</span><span class="lbl l-res">' + bi('', '') + '</span></span><span class="sb-mp t"></span></div>' +
       '<div class="hist" aria-hidden="true"><span class="hh"></span><i class="hd"></i><span class="hh"></span></div></div>';
     function team(s) {
       var mono = '<i class="mono">' + (s === 'ct' ? 'K' : 'L') + '</i>';
@@ -212,11 +212,11 @@
             le.appendChild(el('span', 'f', v.map)); le.appendChild(el('span', 's', v.map.slice(0, 3))); n.appendChild(le); n.appendChild(lz);
             var s = el('span', 'lbl vt-s'), sa = el('span', 'le'), sb = el('span', 'lz');
             var en = { ban: 'BAN', pick: 'PICK', decider: 'DECIDER' }[type], zh = { ban: '禁用', pick: '选择', decider: '决胜' }[type];
-            sa.textContent = en + (v.by ? ' · ' + v.by : ''); sb.textContent = zh + (v.by ? ' · ' + v.by : '');
+            sa.textContent = en + (v.by ? ' ' + v.by : ''); sb.textContent = zh + (v.by ? ' ' + v.by : '');
             s.appendChild(sa); s.appendChild(sb); li.appendChild(n); li.appendChild(s); ol.appendChild(li);
           });
         });
-        if (big) { txt(root, '.ft-a', S.ctName + '  vs  ' + S.tName); txt(root, '.ft-b', 'BO' + S.bo + ' · MR12'); }
+        if (big) { txt(root, '.ft-a', S.ctName + '  vs  ' + S.tName); txt(root, '.ft-b', 'BO' + S.bo + ' MR12'); }
       }
     };
   };
@@ -234,7 +234,7 @@
         var w = o.winner || nm(side), wz = o.winnerZh || (side === 'ct' ? S.ctZh : S.tZh) || w;
         box.classList.toggle('ct', side === 'ct'); box.classList.toggle('t', side === 't');
         memo(box, 'c', [o, S.lang], function () {
-          bilabel($('.bn-t', box), 'ROUND ' + rd + ' · ' + m[0], '第' + rd + '局 · ' + m[1]);
+          bilabel($('.bn-t', box), 'ROUND ' + rd + ' ' + m[0], '第' + rd + '局 ' + m[1]);
           bilabel($('.bn-m', box), String(w).toUpperCase() + ' WIN', wz + ' 获胜');
         });
         if (!shown) { shown = true; box.classList.remove('is-off', 'out-clip'); void box.offsetWidth; box.classList.add('in-clip'); }
@@ -317,15 +317,15 @@
     return {
       render: function () {
         bilabel($('.mu-head .t', root), S.title, S.titleZh || S.title);
-        bilabel($('.mu-st', root), S.stage + ' · BO' + S.bo, (S.stageZh || S.stage) + ' · BO' + S.bo);
+        bilabel($('.mu-st', root), S.stage + ' BO' + S.bo, (S.stageZh || S.stage) + ' BO' + S.bo);
         ['ct', 't'].forEach(function (s) {
           var p = $('.mu-pl.' + s, root), tag = String(S[s]).toUpperCase();
           txt(p, '.mono', tag.charAt(0)); txt(p, '.mu-tag', tag);
           bilabel($('.mu-nm', p), String(S[s + 'Name']).toUpperCase(), S[s + 'Zh'] || S[s + 'Name']);
           bilabel($('.mu-sc', p), S[s + 'School'] || '', S[s + 'SchoolZh'] || S[s + 'School'] || '');
         });
-        txt(root, '.mu-bo', 'BO' + S.bo + ' · MR12');
-        bilabel($('.mu-f1', root), 'FIRST MAP · ' + (S.map || ''), '首张地图 · ' + (S.mapZh || S.map));
+        txt(root, '.mu-bo', 'BO' + S.bo + ' MR12');
+        bilabel($('.mu-f1', root), 'FIRST MAP ' + (S.map || ''), '首张地图 ' + (S.mapZh || S.map));
         digits($('.mu-foot .mid', root), S.when);
         txt(root, '.mu-f3', S.ctName + '  vs  ' + S.tName);
       }
@@ -374,7 +374,7 @@
           var b = $('.bk-tm.' + s, root), tag = String(S[s]).toUpperCase();
           txt(b, '.mono', tag.charAt(0)); txt(b, '.tg', tag); txt(b, '.nm', S[s + 'Name']);
         });
-        bilabel($('.bk-st', root), S.stage + ' · BO' + S.bo, (S.stageZh || S.stage) + ' · BO' + S.bo); txt(root, '.bk-w', S.when);
+        bilabel($('.bk-st', root), S.stage + ' BO' + S.bo, (S.stageZh || S.stage) + ' BO' + S.bo); txt(root, '.bk-w', S.when);
       },
       tickable: true
     };
@@ -412,7 +412,7 @@
     /* default one-off state for single-purpose pages */
     var kind = {};
     $$('[data-ov]').forEach(function (n) { kind[n.dataset.ov] = 1; });
-    if (kind.lowerthird && !S.lowerThird) S.lowerThird = { name: S.name || 'ember', line: S.line || 'Northgate Academy · ENTRY', side: S.side === 'ct' ? 'ct' : (Q.has('side') ? S.side : 't'), k: S.k, d: S.d, adr: S.adr };
+    if (kind.lowerthird && !S.lowerThird) S.lowerThird = { name: S.name || 'ember', line: S.line || 'Northgate Academy, ENTRY', side: S.side === 'ct' ? 'ct' : (Q.has('side') ? S.side : 't'), k: S.k, d: S.d, adr: S.adr };
     if (kind.roundwin && !S.roundWin) S.roundWin = { side: S.side === 't' ? 't' : 'ct', method: S.method || 'defused', round: S.round };
     cdInit();
     if ($$('[data-ov]').length === 1) document.body.classList.add('solo');
@@ -461,7 +461,7 @@
         players: { ct: CT.map(mk), t: T.map(mk) },
         focus: { name: obs, side: side(obs), hp: fh, armor: base[obs].armor, mag: freeze ? 30 : Math.max(6, 30 - 5 * fk - Math.floor(Math.max(0, lt - LIVE) / 1800)), res: 90, kills: fk },
         eco: freeze ? (P ? { m: [12800, 5200], e: [4400, 2100], loss: [0, 3] } : { m: [11400, 7600], e: [3800, 2900], loss: [0, 2] }) : null,
-        lowerThird: live && lt >= 5000 && lt < 8200 ? (P ? { name: 'Iris Calder', line: 'PLAY-BY-PLAY · CASTER', side: 'cast' } : { name: 'ember', line: 'Northgate Academy · ENTRY', side: 't', k: 17, d: 11, adr: '81.4' }) : null,
+        lowerThird: live && lt >= 5000 && lt < 8200 ? (P ? { name: 'Iris Calder', line: 'PLAY-BY-PLAY, CASTER', side: 'cast' } : { name: 'ember', line: 'Northgate Academy, ENTRY', side: 't', k: 17, d: 11, adr: '81.4' }) : null,
         roundWin: ended && lt >= E + 2000 && lt < E + 3300 ? { side: ctWin ? 'ct' : 't', method: ctWin ? 'defused' : 'detonated', round: round } : null
       };
       update(patch);

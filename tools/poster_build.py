@@ -27,7 +27,7 @@ for fam, w, fn, rng in FONTS:
 
 src = open(os.path.join(P, 'a4.src.html'), encoding='utf-8').read()
 for fmt in ('landscape', 'portrait'):
-    for theme in ('dark', 'light'):
+    for theme in ('dark',):
         out = (src.replace('/*@fonts*/', css)
                   .replace('{{THEME}}', theme).replace('{{FORMAT}}', fmt)
                   .replace('{{RAYS}}', b64(os.path.join(P, 'plates/rays-%s-%s.jpg' % (theme, fmt)), 'image/jpeg'))

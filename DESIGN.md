@@ -1,6 +1,6 @@
 ---
 name: ISCC — International Schools CS2 Championships
-description: One cup, every nation — a school championship shown as a broadcast, in five hues, two arenas and two tongues, with CT blue and T gold on opposite sides of everything.
+description: One cup, every nation — a school championship shown as a broadcast, in five hues, one dark arena and two tongues, with CT blue and T gold on opposite sides of everything.
 colors:
   cup-gold: "#C9A44C"
   gold-light: "#E4CF9A"
@@ -14,16 +14,8 @@ colors:
   plate-edge: "rgba(154,163,178,.16)"
   glass-dark: "rgba(11,13,16,.62)"
   glass-edge-dark: "rgba(239,233,218,.16)"
-  porcelain: "#F2EEE3"
-  porcelain-plate: "#FAF7EF"
-  porcelain-stage: "#E9E1CD"
   ink: "#14161C"
-  ink-muted: "#5B6470"
-  ink-gold: "#7A5D22"
-  hairline-gold-light: "rgba(122,93,34,.35)"
-  plate-edge-light: "rgba(20,22,28,.14)"
-  glass-light: "rgba(250,247,239,.68)"
-  glass-edge-light: "rgba(20,22,28,.12)"
+  paper: "#FFFFFF"
 typography:
   display:
     fontFamily: "'Big Shoulders Display', sans-serif"
@@ -162,7 +154,7 @@ The championship is shown the way a viewer meets it: on air. Light, smoke, metal
 
 Counter-Strike supplies the grammar and the school championship supplies the dignity. The two brand hues are the two sides: **CT is Legacy Blue, T is Cup Gold**, everywhere two things oppose (beams, scoreboard halves, player rails, stinger bands, poster rails, veto cells). Smoke is the glass material. A grenade lineup diagram and an authored spray pattern are the ornament. An authored fictional tactical map is the section navigator. The crosshair, four bars and a gap, is the construction of the mark: whatever the final logo is, it lives in the gap.
 
-The system runs in two arenas (dark Arena Black, light Porcelain) and two tongues (EN, 中文), both persisted and applied before first paint. The five hues never change between arenas; only ground, ink, secondary ink and the text-safe gold swap. Everything is invented concept material and says so.
+The system is dark only: one arena, Arena Black, lit by its own beams. There is no light theme; the cream "porcelain" arena was retired as a generic look. Two tongues (EN, 中文) are persisted and applied before first paint. Everything is invented concept material and says so.
 
 **Key Characteristics:**
 
@@ -176,7 +168,7 @@ The system runs in two arenas (dark Arena Black, light Porcelain) and two tongue
 
 ## Colors
 
-Five brand hues taken from the cup and the arena at night, one lit tint of the CT blue for light and side markers, and a fixed pair of ground/ink sets for the two arenas. No sixth hue enters a composition.
+Five brand hues taken from the cup and the arena at night, one lit tint of the CT blue for light and side markers, and one ground/ink set for the dark arena, plus Ink on white Paper for print. No sixth hue enters a composition.
 
 ### Primary
 
@@ -185,7 +177,7 @@ Five brand hues taken from the cup and the arena at night, one lit tint of the C
 
 ### Secondary
 
-- **Legacy Blue** (`legacy-blue`): the arena at depth and the CT side. The 20% plate, the team poster, the blue-steel finish, the CT field in the arena test, the lead stinger band, CT side marker in the light arena.
+- **Legacy Blue** (`legacy-blue`): the arena at depth and the CT side. The 20% plate, the team poster, the blue-steel finish, the CT field in the arena test, the lead stinger band.
 - **CT Lit** (`ct-lit`): Legacy Blue as light. Beam shafts from the left, CT side markers and player rails in the dark arena, the trailing stinger band. A tint of the second hue, not a sixth.
 
 ### Neutral
@@ -194,11 +186,9 @@ Five brand hues taken from the cup and the arena at night, one lit tint of the C
 - **Beam Stage** (`beam-stage`): the deeper black behind every rendered plate (cover, rig, smoke, mark stage, radar, key poster).
 - **Parchment** (`parchment`): dark-arena ink; warm off-white, never pure white.
 - **Engraving Silver** (`engraving-silver`): dark-arena secondary ink: labels, captions, hex values, dead-player names.
-- **Porcelain / Porcelain Plate / Porcelain Stage** (`porcelain`, `porcelain-plate`, `porcelain-stage`): light-arena ground, raised plate, and rendered-plate stage.
-- **Ink / Ink Muted** (`ink`, `ink-muted`): light-arena primary and secondary ink.
-- **Ink Gold** (`ink-gold`): the text-safe gold of the light arena. Cup Gold stays the graphic metal; Ink Gold carries gold words on Porcelain.
+- **Ink / Paper** (`ink`, `paper`): the logo and type on white paper (documents, print). Not a page theme.
 - **Hairlines and edges** (`hairline-gold`, `plate-edge` and their light pairs): 1px boundaries. Gold hairline on buttons and the radar; silver edge on plates, bar and rules.
-- **Glass** (`glass-dark`, `glass-light` with their edges): the smoke-glass field over rendered light.
+- **Glass** (`glass-dark` with its edge): the smoke-glass field over rendered light.
 
 ### Named Rules
 
@@ -208,7 +198,7 @@ Five brand hues taken from the cup and the arena at night, one lit tint of the C
 
 **The No Red, No Green Rule.** The HUD never uses red or green. Loss is shown by emptiness: a dead player's bar empties and turns hollow, the name drops to secondary ink and stays legible, never dimmed by opacity.
 
-**The Two Arenas Rule.** The theme switch swaps ground, plate, stage, ink, secondary ink, text-safe gold, hairlines and glass only. Artwork keeps fixed inks in both arenas: the arena-test tiles, the swatches, the posters, the 70/20/10 plate.
+**The One Arena Rule.** ISCC is dark. No light theme, no cream ground. Artwork keeps fixed inks: the field tests (Arena, Paper, Reversal, CT field), the swatches, the posters, the 70/20/10 plate.
 
 ## Typography
 
@@ -249,7 +239,7 @@ Spray rules separate the mark from the light, and the type from the posters: 30 
 
 No drop shadows anywhere. Depth is rendered light, tonal stages and materials, and the only `box-shadow` values in the build are 1px inset hairlines and the glass's inset top/bottom edge light.
 
-- **Beams** (WebGL): blue shafts from the left, gold from the right, converging on the cup low-centre; drifting haze and dust. The pointer steers the rig and the readout reports ±13°; a click flashes the rig with a 700ms cooldown. In the dark arena light adds onto Beam Stage; in the light arena light multiplies onto Porcelain, and where shafts overlap the paper lifts to a pale core instead of burning to white.
+- **Beams** (WebGL): blue shafts from the left, gold from the right, converging on the cup low-centre; drifting haze and dust. The pointer steers the rig and the readout reports ±13°; a click flashes the rig with a 700ms cooldown. Light adds onto Beam Stage.
 - **Smoke** (WebGL): drifting fbm volume, light-marched toward a key light, punched open by tracer fire. Tracers follow the authored spray pattern from a 30-round magazine at 96ms per round, reloading after 1.4s; each hit opens a hole with a ring that heals.
 - **Cup** (WebGL): raymarched lathe form on a transparent canvas in four finishes: polished and brushed Cup Gold, black chrome, blue steel. The pointer turns it on the metal plate.
 - **Glass**: smoke-glass field (`glass-*`) with `backdrop-filter` through SVG displacement: reeded (`#reed`, vertical flutes plus a 7px rib overlay) and moss (`#moss`). A noise layer and an inset edge highlight; it lifts 6px on hover.
@@ -273,21 +263,20 @@ Square corners (0px) on plates, stages, buttons, bar, radar, toast, swatches, HU
 Engraved, not inflated.
 
 - **Shape:** square (0px), 40px tall, 1px gold hairline border.
-- **Ghost (default):** transparent, Cup Gold (Ink Gold in the light arena) label in tracked caps, 15px stroke icon left with a 10px gap.
+- **Ghost (default):** transparent, Cup Gold label in tracked caps, 15px stroke icon left with a 10px gap.
 - **Hover / Active:** fills with Cup Gold and Arena Black label; active shifts to Gold Light. 0.3s on the system ease.
 - **Solid:** Cup Gold field, Arena Black label; hover Gold Light. Used once per plate at most (Load your logo).
-- **Square:** 40×40 for the arena toggle, showing the current arena's sun or moon.
 - **Focus:** 2px Cup Gold outline at 3px offset, everywhere.
 - **Icons:** stroke SVG at 1.8 width, square caps. Never glyphs.
 
 ### Navigation
 
-- **Bar:** fixed, 60px, ground at 72% with a 14px blur, 1px edge rule below. Left: logo slot at 22px, ISCC in display 26px, a tracked context label behind a 1px divider. Right: Map, arena and language buttons. Below 560px the map button collapses to a square and the context label hides.
+- **Bar:** fixed, 60px, ground at 72% with a 14px blur, 1px edge rule below. Left: logo slot at 22px, ISCC in display 26px, a tracked context label behind a 1px divider. Right: Map and language buttons. Below 560px the map button collapses to a square and the context label hides.
 - **Radar:** the Map button opens an authored tactical map (264px square, Beam Stage field, gold hairline border) with a pin per plate, labelled in both tongues. It wipes open by clip-path, closes on outside click or Escape, and the current plate's pin turns gold and rotates. A jump plays the page stinger.
 
 ### Logo Slot
 
-- One CSS variable, `--logo`, on `body`; every `.logo-slot` placement masks `currentColor` through it, so the mark takes each placement's ink. The default is the lineup icon (below). Placements: bar, mark stage (36%), four arena-test tiles, 16/32/64 ladder, key, team, veto and CN posters, footer, the HUD scoreboard centre, and every OBS overlay.
+- One CSS variable, `--logo`, on `body`; every `.logo-slot` placement masks `currentColor` through it, so the mark takes each placement's ink. The default is the lineup icon (below). Placements: bar, mark stage (36%), four field-test tiles, 16/32/64 ladder, key, team, veto and CN posters, footer, the HUD scoreboard centre, and every OBS overlay.
 
 ### Swatch
 
@@ -309,7 +298,7 @@ Engraved, not inflated.
 
 ### Poster
 
-- 3:4 plates sized in container units: key art (rendered beams, logo slot, vertical 百炼成徽, GRAND FINAL 26), team (Legacy Blue, ghosted KES tag, spray texture, roster), veto (the gold reversal; bans struck, picks plain, decider ruled), CN (Arena Black, lineup arc, vertical couplet). Fixed inks in both arenas.
+- 3:4 plates sized in container units: key art (rendered beams, logo slot, vertical 百炼成徽, GRAND FINAL 26), team (Legacy Blue, ghosted KES tag, spray texture, roster), veto (the gold reversal; bans struck, picks plain, decider ruled), CN (Arena Black, lineup arc, vertical couplet). Fixed inks.
 
 ### Toast
 
@@ -360,9 +349,9 @@ The provisional marks (A Face-off, B The Crest, C Counterlight), the blackletter
 - **logos/:** the lineup logo (full and icon, five colourways, SVG and PNG, with a preview sheet) and the neutral placeholder crosshair.
 - **fonts/:** the four OFL families as TTF and woff2 with one stylesheet.
 - **tokens/:** colour, type, spacing and motion tokens as CSS, JSON and SCSS; `.ase` and `.gpl` swatches.
-- **plates/:** 4K rendered beam plates in both arenas and three ratios, transparent smoke plates, transparent cup renders in the four finishes.
+- **plates/:** 4K rendered beam plates in three ratios, transparent smoke plates, transparent cup renders in the four finishes.
 - **ornaments/:** spray, utility arcs, tactical map, crop marks, grain tile, 70/20/10 bar.
-- **poster/:** A4 promotion posters, landscape and portrait, in both arenas (self-contained HTML with an editable date, print PDF with and without 3mm bleed, 300dpi PNG), baked from `kit/poster/a4.src.html` by `tools/poster_build.py`; the light behind the cup is rendered by `tools/poster_rays.py`.
+- **poster/:** A4 promotion posters, landscape and portrait (self-contained HTML with an editable date, print PDF with and without 3mm bleed, 300dpi PNG), baked from `kit/poster/a4.src.html` by `tools/poster_build.py`; the light behind the cup is rendered by `tools/poster_rays.py`.
 - **banners/:** social and platform banners at 1142×240, 700×210 and 800×800 (plus @2x) in the poster's style: backlit rays, gold glitter 百炼 / 成徽 with a chromatic reflection, grey serif title and info line, vertical side credits. Rebuilt by `tools/banner_build.py`.
 - **overlays/:** eleven transparent 1920×1080 OBS browser-source pages driven by URL parameters and `ISCC.update`, reading the same tokens as the page HUD.
 - **ae/:** ExtendScript builders for 62 After Effects template comps. They have been validated against a mock runtime only, not inside After Effects.
@@ -372,7 +361,7 @@ Broadcast rules adopted for the HUD and overlays are in `docs/broadcast-research
 ### A4 poster composition
 
 - **Backlit light.** A bright source sits behind the cup's bowl and is radially blurred outward (volumetric light scattering as a post-process), so the rays grow out from behind the cup and the cup's own silhouette casts the shafts. Blue to the left, gold to the right, warm white straight up. Rendered offline at 300 dpi, not drawn in CSS.
-- **The cup** stands on a liquid floor: a mirrored, turbulence-displaced reflection at 0.3 opacity (0.18 in the light arena). On screen the light grows out from the cup on load; print gets the final frame.
+- **The cup** stands on a liquid floor: a mirrored, turbulence-displaced reflection at 0.3 opacity. On screen the light grows out from the cup on load; print gets the final frame.
 - **Light tubes** at the left (CT blue) and right (T gold) edges: a hot core, a coloured falloff into the page, uneven output along the length.
 - **A ghost 26** behind everything at about 6% ink.
 - **Reduced copy, nothing else:** the name (EN plus 国际学校CS2锦标赛) top left; 百炼 | 成徽 split by the cup (landscape) or set vertically either side of it (portrait); "Earn your crest." bottom left in gold; the date alone bottom right; one fine-print Valve disclaimer. No labels above the date, no corner brackets, no glass.

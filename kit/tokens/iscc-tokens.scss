@@ -6,12 +6,10 @@ $iscc-legacy-blue: #15294E;
 $iscc-arena-black: #0B0D10;
 $iscc-parchment: #EFE9DA;
 $iscc-engraving-silver: #9AA3B2;
-$iscc-porcelain: #F2EEE3;
 $iscc-ink: #14161C;
-$iscc-ink-gold: #7A5D22;
+$iscc-paper: #FFFFFF;
 $iscc-legacy-blue-lit: #4868A4;
 $iscc-arena-stage-dark: #07090D;
-$iscc-arena-stage-light: #E9E1CD;
 
 $iscc-ease: cubic-bezier(.16,1,.3,1);
 $iscc-space: (xs: 10px, sm: 14px, md: 26px, lg: 48px, section: 104px);
@@ -37,19 +35,4 @@ $iscc-arena-dark: (
   edge: rgba(154,163,178,.16),
   glass: rgba(11,13,16,.62),
   glass-edge: rgba(239,233,218,.16)
-);
-
-$iscc-arena-light: (
-  ground: #F2EEE3,
-  plate: #FAF7EF,
-  stage: #E9E1CD,
-  ink: #14161C,
-  ink2: #5B6470,
-  gold: #7A5D22,
-  side-ct: #15294E,
-  side-t: #7A5D22,
-  hair: rgba(122,93,34,.35),
-  edge: rgba(20,22,28,.14),
-  glass: rgba(250,247,239,.68),
-  glass-edge: rgba(20,22,28,.12)
 );

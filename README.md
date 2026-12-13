@@ -1,6 +1,7 @@
 # ISCC — International Schools CS2 Championships
 
-**国际学校CS2锦标赛 · 百炼成徽 · Earn your crest.**
+**国际学校CS2锦标赛**  
+**百炼成徽 Earn your crest.**
 
 The brand and broadcast design system for a school Counter-Strike 2 championship. Everything is concept material: the teams, schools, players and results are invented.
 

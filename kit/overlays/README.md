@@ -21,7 +21,6 @@ Standalone 1920x1080 pages with a transparent background, for OBS Browser Source
 
 | Parameter | Values | Meaning |
 |---|---|---|
-| `theme` | `dark` (default), `light` | colour theme (`body[data-theme]`) |
 | `lang` | `en` (default), `zh` | bilingual labels (`body[data-lang]`) |
 | `bg` | `checker`, any CSS colour | review background; omit for real transparency |
 | `fit` | `1` | scale the stage to the window |
@@ -39,7 +38,7 @@ Standalone 1920x1080 pages with a transparent background, for OBS Browser Source
 
 | Page | Parameters (besides the common ones) | Notes |
 |---|---|---|
-| `scoreboard.html` | `hist` (string of `c`/`t`, up to 24, default `ctccttctcttcc`), `planted=1`, `bomb` (0..1 remaining), `defuse` (0..1), `result` | top centre: team plates, round score, event mark, BO map pips, clock, `MR12 · ROUND n`, 24 history pips. `planted=1` turns the clock gold and shows the draining bomb bar; `defuse` fills the CT bar. |
+| `scoreboard.html` | `hist` (string of `c`/`t`, up to 24, default `ctccttctcttcc`), `planted=1`, `bomb` (0..1 remaining), `defuse` (0..1), `result` | top centre: team plates, round score, event mark, BO map pips, clock, `MR12 ROUND n`, 24 history pips. `planted=1` turns the clock gold and shows the draining bomb bar; `defuse` fills the CT bar. |
 | `player-rows.html` | none (set through `ISCC.update({players})`) | five rows per team: CT left, T right. Health number and bar, armor tick, class tag, money, K/D, up to 4 utility pips, dead state, observed marker. |
 | `killfeed.html` | `ttl` (ms, default 5000) | rows arrive through `ISCC.update({kill:{...}})`; max 5; rows slide in and expire. |
 | `lower-third.html` | `name`, `line`, `side` (`ct`, `t`, `cast`), `k`, `d`, `adr`, `dur` (seconds, auto-hide) | stats row is shown only if `k`/`d`/`adr` are given. Example: `?name=ember&line=Northgate%20Academy&side=t&k=17&d=11&adr=81.4`. |
@@ -64,7 +63,7 @@ window.postMessage({ iscc: { planted: true, bomb: 0.62, clock: '0:25' } }, '*');
 
 | Key | Type | Effect |
 |---|---|---|
-| any common parameter (`ct`, `ctName`, `cs`, `ts`, `round`, `clock`, `ctMaps`, `theme`, `lang`, ...) | as in the table | persistent state |
+| any common parameter (`ct`, `ctName`, `cs`, `ts`, `round`, `clock`, `ctMaps`, `lang`, ...) | as in the table | persistent state |
 | `planted`, `bomb`, `defuse` | bool, 0..1, 0..1 | bomb readout and the two thin bars |
 | `result` | `null`, string or `{en, zh}` | label after the round is decided (replaces "BOMB PLANTED") |
 | `hist` | string | round history, `c` = CT-side team won, `t` = T-side team won |

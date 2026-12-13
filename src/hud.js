@@ -193,14 +193,14 @@
       var L = h.l3, cast = P === 1;
       L.classList.toggle('cast', cast); L.classList.toggle('t', !cast);
       $('.l3-h').textContent = cast ? 'Iris Calder' : 'ember';
-      $('.l3-sub').innerHTML = cast ? bi('PLAY-BY-PLAY · CASTER', '解说 · 主持') : bi('Northgate Academy · ENTRY', '北门学堂 · 突破手');
+      $('.l3-sub').innerHTML = cast ? bi('PLAY-BY-PLAY, CASTER', '解说，主持') : bi('Northgate Academy, ENTRY', '北门学堂，突破手');
       $('.l3-k').textContent = '17'; $('.l3-d').textContent = '11'; $('.l3-adr').textContent = '81.4';
     }
 
     /* banner + stinger */
     if (ended && ch('bnc', P)) {
       var w = ctWin ? ['KESTRELS WIN', '红隼 获胜'] : ['LANTERNS WIN', '灯笼 获胜'];
-      var sub = ctWin ? ['ROUND ' + round + ' · BOMB DEFUSED', '第' + round + '局 · 炸弹已拆除'] : ['ROUND ' + round + ' · BOMB DETONATED', '第' + round + '局 · 炸弹已引爆'];
+      var sub = ctWin ? ['ROUND ' + round + ' BOMB DEFUSED', '第' + round + '局 炸弹已拆除'] : ['ROUND ' + round + ' BOMB DETONATED', '第' + round + '局 炸弹已引爆'];
       $('.bn-m .le').textContent = w[0]; $('.bn-m .lz').textContent = w[1];
       $('.bn-t .le').textContent = sub[0]; $('.bn-t .lz').textContent = sub[1];
       h.bn.classList.toggle('t', !ctWin); h.bn.classList.toggle('ct', ctWin);
